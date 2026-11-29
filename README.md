@@ -76,6 +76,20 @@ documented in `casestudy/REPRODUCTION.md`.
 A step-by-step guide for reproducing the target molecules is provided in
 `casestudy/REPRODUCTION.md`.
 
+## Manuscript
+
+The LaTeX sources of the manuscript are at the repository root and are linked to the Overleaf project:
+
+| File | Role |
+|---|---|
+| `sn-article-revised.tex` | main document (main text, Methods, Figures 1–5, Table 1) |
+| `extended_data.tex` | Extended Data (Fig. 1, Tables 1–9) |
+| `supplementary.tex` | Supplementary Information (Notes 1–6, Tables 1–6) |
+| `figures/`, `bst/`, `sn-jnl.cls`, `sn-bibliography.bib` | artwork, class and bibliography style |
+
+Rebuild the three submission PDFs with `bash reproduction/manuscript/scripts/build_submission_files.sh`;
+editing conventions and the Overleaf settings are in [`OVERLEAF.md`](OVERLEAF.md).
+
 ## Training
 
 Training entry points (pre-training on CrossDocked/ExpDB, fine-tuning on RNA
