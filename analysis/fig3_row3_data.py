@@ -106,8 +106,8 @@ def method_reference_panel() -> None:
     combining the four original benchmark runs with the three later generators.
     """
     out = ROOT / 'reproduction' / 'figures' / 'fig3_method_reference_panel.csv'
-    methods = ['NA2smol', 'ED2Mol', 'MolCRAFT', 'Pocket2Mol', 'DiffSBDD', 'FLAG', 'GraphBP']
-    mode_map = {'RNA2smol (Only General Feat)': 'NA2smol', 'ED2Mol': 'ED2Mol',
+    methods = ['Nucleic2smol', 'ED2Mol', 'MolCRAFT', 'Pocket2Mol', 'DiffSBDD', 'FLAG', 'GraphBP']
+    mode_map = {'RNA2smol (Only General Feat)': 'Nucleic2smol', 'ED2Mol': 'ED2Mol',
                 'ed2mol': 'ED2Mol',
                 'MolCRAFT': 'MolCRAFT', 'Pocket2Mol': 'Pocket2Mol',
                 'DiffSBDD': 'DiffSBDD', 'FLAG': 'FLAG', 'GraphBP': 'GraphBP'}
@@ -160,9 +160,9 @@ def recovery_curves_by_definition() -> None:
     """
     out = ROOT / 'reproduction' / 'figures' / 'fig3_recovery_curves_by_def.csv'
     # the per-molecule ECFP4-TS is carried by the four runs in the combined table; the three
-    # later generators are not needed for this panel (NA2smol and ED2Mol are the ones that swap)
-    methods = ['NA2smol', 'ED2Mol', 'MolCRAFT', 'Pocket2Mol']
-    mode_map = {'RNA2smol (Only General Feat)': 'NA2smol', 'ED2Mol': 'ED2Mol',
+    # later generators are not needed for this panel (Nucleic2smol and ED2Mol are the ones that swap)
+    methods = ['Nucleic2smol', 'ED2Mol', 'MolCRAFT', 'Pocket2Mol']
+    mode_map = {'RNA2smol (Only General Feat)': 'Nucleic2smol', 'ED2Mol': 'ED2Mol',
                 'MolCRAFT': 'MolCRAFT', 'Pocket2Mol': 'Pocket2Mol'}
     df = pd.read_csv(COMBINED, low_memory=False)
     df = df[df['mode'].isin(mode_map)].copy()

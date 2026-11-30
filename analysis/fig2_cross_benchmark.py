@@ -300,7 +300,7 @@ def plot_scaffold_diversity(ax: plt.Axes, label: str) -> None:
 
     ax.set_ylim(0, 126)
     ax.set_xticks(x)
-    ax.set_xticklabels([m.replace(" (Only General Feat)", "").replace("RNA2smol", "NA2smol")
+    ax.set_xticklabels([m.replace(" (Only General Feat)", "").replace("RNA2smol", "Nucleic2smol")
                         for m in df.index],
                        rotation=32, ha="right", fontsize=4.9)
     ax.set_ylabel("Internal diversity (%)")

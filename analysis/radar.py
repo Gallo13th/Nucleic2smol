@@ -254,7 +254,7 @@ def _bubble_cmap():
 
 def draw_bubble_panel(ax, scores_by_method: dict, order: list | None = None,
                       labels: dict | None = None, xlabels: list | None = None,
-                      fontsize: float = 4.7, hero: str | None = 'NA2smol',
+                      fontsize: float = 4.7, hero: str | None = 'Nucleic2smol',
                       size_lo: float = 3.4, size_hi: float = 13.0,
                       format_xlabels: bool = True, rank_legend: bool = False):
     """Draw the rank grid on ``ax``.

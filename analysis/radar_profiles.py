@@ -59,11 +59,11 @@ BENCHMARKS = {
     },
 }
 DISPLAY = {
-    'RNA2smol (Only General Feat)': 'NA2smol',
+    'RNA2smol (Only General Feat)': 'Nucleic2smol',
     'RNA2smol (Baseline)': 'Baseline',
     'Pretrain Only': 'Pretrain',
     'Pretrain+Constrain': 'Pretrain\n+Constrain',
-    'RNA2smol': 'NA2smol',
+    'RNA2smol': 'Nucleic2smol',
     'ed2mol': 'ED2Mol',
 }
 

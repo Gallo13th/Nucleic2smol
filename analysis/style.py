@@ -1,4 +1,4 @@
-"""Shared publication styling for RNA2smol manuscript figures."""
+"""Shared publication styling for Nucleic2smol manuscript figures."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ METHOD_COLORS = {
 # Supplementary figures compare methods among themselves, or contrast a method with its
 # own control, rather than against the protagonist. The protagonist-only greyscale used in
 # the main figures would leave e.g. MolCRAFT and its original variant the same grey, so the
-# SI palette gives every series a colour. NA2smol keeps its teal so the two agree.
+# SI palette gives every series a colour. Nucleic2smol keeps its teal so the two agree.
 SI_COLORS = {
     "RNA2smol":                       "#246B70",
     "RNA2smol (Only General Feat)":   "#246B70",
@@ -47,18 +47,18 @@ SI_COLORS = {
 }
 
 # Seven-method palette for the main figures. One hero colour plus six muted companions:
-# NA2smol keeps the saturated teal used throughout, and every external generator takes a
+# Nucleic2smol keeps the saturated teal used throughout, and every external generator takes a
 # low-chroma hue of matched lightness. Matching lightness matters, because a lightness
 # ladder would let some baselines compete; matching chroma and lightness and separating the
 # companions in hue alone keeps them distinguishable from each other while none of them
-# draws the eye before NA2smol. Markers and line styles carry identity in greyscale print.
+# draws the eye before Nucleic2smol. Markers and line styles carry identity in greyscale print.
 RADAR_HERO = "#246B70"
 RADAR_COMPANION_HUES = (20, 45, 130, 200, 265, 320)   # degrees
 RADAR_COMPANION_LIGHTNESS = 0.58
 RADAR_COMPANION_CHROMA = 0.22
 
 METHOD_COLORS = {
-    "NA2smol":                       RADAR_HERO,
+    "Nucleic2smol":                       RADAR_HERO,
     "RNA2smol":                      RADAR_HERO,
     "RNA2smol (Only General Feat)":  RADAR_HERO,
     "MolCRAFT":                      "#A68979",
@@ -70,12 +70,12 @@ METHOD_COLORS = {
     "FLAG":                          "#A67998",
 }
 _RADAR_MARKERS = {
-    "NA2smol": "o", "RNA2smol": "o", "RNA2smol (Only General Feat)": "o",
+    "Nucleic2smol": "o", "RNA2smol": "o", "RNA2smol (Only General Feat)": "o",
     "MolCRAFT": "s", "Pocket2Mol": "^", "ED2Mol": "v", "ed2mol": "v",
     "DiffSBDD": "D", "GraphBP": "P", "FLAG": "X",
 }
 _RADAR_DASHES = {
-    "NA2smol": "solid", "RNA2smol": "solid", "RNA2smol (Only General Feat)": "solid",
+    "Nucleic2smol": "solid", "RNA2smol": "solid", "RNA2smol (Only General Feat)": "solid",
     "MolCRAFT": (0, (4, 2)), "Pocket2Mol": (0, (1, 1.4)),
     "ED2Mol": (0, (6, 2, 1.5, 2)), "ed2mol": (0, (6, 2, 1.5, 2)),
     "DiffSBDD": (0, (3, 1.5, 1, 1.5)), "GraphBP": (0, (8, 3)), "FLAG": (0, (2, 2)),
@@ -162,12 +162,12 @@ ENDPOINT_GATES = [
     ("strain", "Strain", lambda d: d["strain"] < 200),
 ]
 
-# Display names only -- the keys are the data values. The model is called NA2smol in the
+# Display names only -- the keys are the data values. The model is called Nucleic2smol in the
 # manuscript, so figure legends must not print the legacy "RNA2smol".
 METHOD_LABELS = {
-    "RNA2smol": "NA2smol",
-    "RNA2smol (Only General Feat)": "NA2smol",
-    "RNA2smol (Baseline)": "NA2smol-base",
+    "RNA2smol": "Nucleic2smol",
+    "RNA2smol (Only General Feat)": "Nucleic2smol",
+    "RNA2smol (Baseline)": "Nucleic2smol-base",
     "MolCRAFT": "MolCRAFT",
     "MolCRAFT (Original)": "MolCRAFT orig.",
     "Pocket2Mol": "Pocket2Mol",

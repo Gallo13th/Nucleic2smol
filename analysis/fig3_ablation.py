@@ -544,7 +544,7 @@ def plot_recovery_curve(ax, panel_lbl="b"):
     panel_label(ax, panel_lbl, x=-0.02, y=1.12)
 
 
-METHODS_PANEL = ["NA2smol", "ED2Mol", "MolCRAFT", "Pocket2Mol", "DiffSBDD", "FLAG", "GraphBP"]
+METHODS_PANEL = ["Nucleic2smol", "ED2Mol", "MolCRAFT", "Pocket2Mol", "DiffSBDD", "FLAG", "GraphBP"]
 PANEL_DEFS = ["All actives", "FT-similar removed", "PT-similar removed"]
 PANEL_DEF_LABELS = ["All\n(27)", "$-$FT\n(18)", "$-$PT\n(14)"]
 CURVE_DEFS = {"All actives": ("-", "All actives (27)"),
@@ -557,7 +557,7 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
 
     1  recovery rank of each method across the three definitions (y = rank, methods coloured on
        the left axis so the axis itself is the colour key);
-    2  NA2smol recovery curves on the three target sets;
+    2  Nucleic2smol recovery curves on the three target sets;
     3  recovery curves of all seven methods on the fine-tuning-similar-removed subset;
     4  the same on the pretraining-library-similar-removed subset.
     """
@@ -594,8 +594,8 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
         m = METHODS_PANEL[i]
         a.plot(x, Rk[i], color=METHOD_COLORS.get(m, "#606060"),
                marker=METHOD_MARKERS.get(m, "o"), markersize=2.2,
-               linewidth=1.15 if m == "NA2smol" else 0.75,
-               zorder=4 if m == "NA2smol" else 2, clip_on=False)
+               linewidth=1.15 if m == "Nucleic2smol" else 0.75,
+               zorder=4 if m == "Nucleic2smol" else 2, clip_on=False)
     a.set_xlim(-0.22, 2.22)
     a.set_ylim(len(METHODS_PANEL) + 0.45, 0.55)
     a.set_xticks(x)
@@ -604,7 +604,7 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
     a.set_yticklabels([METHODS_PANEL[i] for i in order], fontsize=4.7)
     for tick, i in zip(a.get_yticklabels(), order):
         tick.set_color(METHOD_COLORS.get(METHODS_PANEL[i], "#202124"))
-        if METHODS_PANEL[i] == "NA2smol":
+        if METHODS_PANEL[i] == "Nucleic2smol":
             tick.set_fontweight("bold")
     a.set_title("Recovery rank\n(1 = best)", loc="left", pad=2, fontsize=5.0)
     a.grid(color="#EDEFEF", linewidth=0.35, zorder=0)
@@ -615,7 +615,7 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
         a.spines[side].set_linewidth(0.5)
     a.tick_params(length=0, pad=1.0)
 
-    # ── 2: NA2smol curves on the three definitions
+    # ── 2: Nucleic2smol curves on the three definitions
     c = pd.read_csv(FIGDATA / "fig3_recovery_curves_by_def.csv")
 
     def draw_curves(target, defs, title, with_legend=False):
@@ -632,8 +632,8 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
                             color=METHOD_COLORS.get(m, "#606060"),
                             linestyle=ls, marker=METHOD_MARKERS.get(m, "o"),
                             markersize=1.6,
-                            linewidth=1.15 if m == "NA2smol" else 0.8,
-                            zorder=4 if m == "NA2smol" else 2,
+                            linewidth=1.15 if m == "Nucleic2smol" else 0.8,
+                            zorder=4 if m == "Nucleic2smol" else 2,
                             label=label if with_legend else None)
         target.set_xlim(0.19, 0.51)
         target.set_xticks([0.20, 0.30, 0.40, 0.50])
@@ -644,7 +644,7 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
         target.tick_params(labelsize=4.3, pad=1)
 
     b = ax.figure.add_subplot(sub_gs[0, 1])
-    draw_curves(b, {k: {"NA2smol"} for k in CURVE_DEFS}, "NA2smol, by definition", True)
+    draw_curves(b, {k: {"Nucleic2smol"} for k in CURVE_DEFS}, "Nucleic2smol, by definition", True)
     b.set_ylabel("Targets recovered (\%)", fontsize=4.8, labelpad=1.5)
     b.legend(frameon=False, fontsize=3.9, handlelength=1.4, labelspacing=0.12,
              loc="upper right", borderpad=0.1, handletextpad=0.25)

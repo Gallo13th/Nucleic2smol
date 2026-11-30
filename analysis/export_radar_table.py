@@ -56,11 +56,11 @@ PANELS = [
 ]
 
 LABEL = {
-    'RNA2smol (Only General Feat)': 'NA2smol',
+    'RNA2smol (Only General Feat)': 'Nucleic2smol',
     'RNA2smol (Baseline)': 'Baseline',
     'Pretrain Only': 'Pretrain Only',
     'Pretrain+Constrain': 'Pretrain+Constrain',
-    'RNA2smol': 'NA2smol',
+    'RNA2smol': 'Nucleic2smol',
     'ed2mol': 'ED2Mol',
     'DiffSBDD': 'DiffSBDD',
     'GraphBP': 'GraphBP',
@@ -207,7 +207,7 @@ def _grouped_table(df, cols, panel_title):
            f'\\begin{{tabular}}{{@{{}}ll{chr(99) * len(cols)}@{{}}}}', '\\toprule',
            f'\\textbf{{Method}} & \\textbf{{$n$}} & {head} \\\\', '\\midrule']
     groups = [('Fig. 2a', 'DUD-E protein benchmark'), ('Fig. 2d', 'RNA test set'),
-              ('Fig. 3a', 'RNA test set, four NA2smol configurations')]
+              ('Fig. 3a', 'RNA test set, four Nucleic2smol configurations')]
     for gi, (panel, label) in enumerate(groups):
         sub = df[df['panel'] == panel]
         if sub.empty:
@@ -250,7 +250,7 @@ def write_latex(df: pd.DataFrame) -> None:
         'the final panel gives strain coverage: the percentage of each method molecule pool '
         'whose strain could be computed within the budget and stayed below '
         '$10^{4}$~kcal~mol$^{-1}$. Failures are counted in the denominator of pass rates. '
-        'NA2smol appears under both Fig.~2d and Fig.~3a because the full model is the same '
+        'Nucleic2smol appears under both Fig.~2d and Fig.~3a because the full model is the same '
         'output set in both.'
     )
     parts = [
@@ -302,7 +302,7 @@ MAIN_COLS = [
     ('recovery_observed', 'Rec.', '%.3f'),
 ]
 MAIN_GROUPS = [('Fig. 2a', 'DUD-E protein benchmark'), ('Fig. 2d', 'RNA test set'),
-               ('Fig. 3a', 'RNA test set, four NA2smol configurations')]
+               ('Fig. 3a', 'RNA test set, four Nucleic2smol configurations')]
 
 
 def write_main_table(df: pd.DataFrame) -> None:
@@ -375,7 +375,7 @@ def write_main_table(df: pd.DataFrame) -> None:
             cells.append(count)
             out.append(f"{r['method']} & " + ' & '.join(cells) + ' \\\\\\\\')
     out += ['\\bottomrule', '\\end{tabular}',
-            "\\caption{Metric values for the DUD-E protein benchmark, the RNA test set and the four NA2smol training configurations. Dock., smina docking score (kcal~mol$^{-1}$); RMSD (\\AA) after pose relaxation; QED; SA, synthetic accessibility score; SEI, surface efficiency index ($-$docking score / TPSA); Strain, conformational strain energy (kcal~mol$^{-1}$, scientific notation above 10$^3$); ECFP4 rec., observed recovery on the ECFP4-Tanimoto axis over the fixed 101-target DUD-E and 27-target RNA universes, with missing output scored as zero (Supplementary Table~10 uses the 84-target DUD-E set). Values are pooled medians over all of a method's molecules. For Strain, values above $10^{4}$~kcal~mol$^{-1}$ and unevaluable geometries are set to $10^{4}$~kcal~mol$^{-1}$ before taking the median; when the censored median reaches this bound it is reported as $>10^{4}$~kcal~mol$^{-1}$ rather than as an exact value. Parenthetical values give the percentage of molecules with a successfully evaluated strain at or below this bound. \\textbf{Bold} marks the best value in each benchmark group and \\underline{underline} the second best; better is lower for Dock., RMSD, SA and Strain, and higher for QED, SEI and Rec. The Top-2 column counts how many of the seven metrics a method ranks first or second on within its group; it uses the same emphasis and orders the rows. Uncapped values are in Supplementary Table~8; success and pass-rate coverage are in Supplementary Table~12.}",
+            "\\caption{Metric values for the DUD-E protein benchmark, the RNA test set and the four Nucleic2smol training configurations. Dock., smina docking score (kcal~mol$^{-1}$); RMSD (\\AA) after pose relaxation; QED; SA, synthetic accessibility score; SEI, surface efficiency index ($-$docking score / TPSA); Strain, conformational strain energy (kcal~mol$^{-1}$, scientific notation above 10$^3$); ECFP4 rec., observed recovery on the ECFP4-Tanimoto axis over the fixed 101-target DUD-E and 27-target RNA universes, with missing output scored as zero (Supplementary Table~10 uses the 84-target DUD-E set). Values are pooled medians over all of a method's molecules. For Strain, values above $10^{4}$~kcal~mol$^{-1}$ and unevaluable geometries are set to $10^{4}$~kcal~mol$^{-1}$ before taking the median; when the censored median reaches this bound it is reported as $>10^{4}$~kcal~mol$^{-1}$ rather than as an exact value. Parenthetical values give the percentage of molecules with a successfully evaluated strain at or below this bound. \\textbf{Bold} marks the best value in each benchmark group and \\underline{underline} the second best; better is lower for Dock., RMSD, SA and Strain, and higher for QED, SEI and Rec. The Top-2 column counts how many of the seven metrics a method ranks first or second on within its group; it uses the same emphasis and orders the rows. Uncapped values are in Supplementary Table~8; success and pass-rate coverage are in Supplementary Table~12.}",
             '\\label{radar_values_tab}', '\\end{table}']
     path = ROOT / 'reproduction' / 'manuscript' / 'table_radar_values.tex'
     path.parent.mkdir(parents=True, exist_ok=True)

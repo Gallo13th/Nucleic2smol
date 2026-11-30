@@ -20,9 +20,9 @@ COMBINED = ROOT / 'data/benchmark/output/smrtbench_combined_results.csv'
 ACTIVES = ROOT / 'audit/tables/reference_active_overlap.csv'
 NEWB = Path('/home/data/users/gaoletian/sbdd_baselines/radar_export/new_baselines_molecules.csv')
 TAUS = np.array([0.20, 0.25, 0.30, 0.35, 0.40, 0.50])
-MODES = {'RNA2smol (Only General Feat)': 'NA2smol', 'ED2Mol': 'ED2Mol',
+MODES = {'RNA2smol (Only General Feat)': 'Nucleic2smol', 'ED2Mol': 'ED2Mol',
          'MolCRAFT': 'MolCRAFT', 'Pocket2Mol': 'Pocket2Mol'}
-METHODS = ['NA2smol', 'ED2Mol', 'MolCRAFT', 'Pocket2Mol', 'DiffSBDD', 'FLAG', 'GraphBP']
+METHODS = ['Nucleic2smol', 'ED2Mol', 'MolCRAFT', 'Pocket2Mol', 'DiffSBDD', 'FLAG', 'GraphBP']
 
 
 def fp(smiles: str):
