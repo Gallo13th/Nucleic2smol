@@ -58,13 +58,15 @@ ax.set_ylim(-0.03, 1.08)
 ax.spines[['top', 'right']].set_visible(False)
 ax.text(0.04, 0.12, 'DC$_{50}$ = %.1f µM' % popt[2], transform=ax.transAxes,
         ha='left', fontsize=6.2, color=TEAL)
-# G-quadruplex cartoon (cropped from the experimental composite) in the free top-right corner
-from matplotlib import image as _mpimg
-_ins = ax.inset_axes([0.575, 0.535, 0.425, 0.445])
-_ins.imshow(_mpimg.imread('docs/clivia_8hze/figures/panels/kras_g4_schematic.png'))
-_ins.set_xticks([]); _ins.set_yticks([])
-for _sp in _ins.spines.values():
-    _sp.set_visible(False)
+G4_INSET = os.environ.get('KRAS_G4_INSET', '1') == '1'
+# G-quadruplex cartoon in the free top-right corner of the ThT panel
+if G4_INSET:
+    from matplotlib import image as _mpimg
+    _ins = ax.inset_axes([0.575, 0.535, 0.425, 0.445])
+    _ins.imshow(_mpimg.imread('docs/clivia_8hze/figures/panels/kras_g4_schematic.png'))
+    _ins.set_xticks([]); _ins.set_yticks([])
+    for _sp in _ins.spines.values():
+        _sp.set_visible(False)
 fig.tight_layout(pad=0.25)
 fig.savefig(f'{OUT}/panel_g_tht.pdf')
 fig.savefig(f'{OUT}/panel_g_tht.png', dpi=400)

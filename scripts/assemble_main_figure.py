@@ -54,7 +54,11 @@ TOP_PAD = 6.0
 H_CANVAS = TOTAL_H + TOP_PAD
 
 body = []
+PLACED = []
 for letter, name, title, x, yy, w, h in placed:
+    PLACED.append({'panel': letter, 'title': title, 'x_mm': round(x, 2),
+                   'y_from_top_mm': round(yy, 2), 'w_mm': round(w, 2), 'h_mm': round(h, 2),
+                   'source_png': f'{PANELS}/{name}.png', 'source_pdf': f'{PANELS}/{name}.pdf'})
     y_top = H_CANVAS - yy
     path = os.path.abspath(f'{PANELS}/{name}.png')
     body.append(f'\\node[anchor=north west,inner sep=0pt] at ({x:.2f}mm,{y_top:.2f}mm) '
@@ -63,6 +67,15 @@ for letter, name, title, x, yy, w, h in placed:
                 f'at ({x:.2f}mm,{y_top + 1.1:.2f}mm) {{{letter}}};')
     body.append(f'\\node[anchor=south west,inner sep=0pt,font=\\fontsize{{7}}{{8}}\\selectfont] '
                 f'at ({x + 3.6:.2f}mm,{y_top + 1.15:.2f}mm) {{{title}}};')
+
+import csv
+with open(f'{OUT}/figure4_placements.csv', 'w', newline='') as fh:
+    wcsv = csv.DictWriter(fh, fieldnames=['panel', 'title', 'x_mm', 'y_from_top_mm', 'w_mm', 'h_mm',
+                                          'source_png', 'source_pdf'])
+    wcsv.writeheader()
+    for row in PLACED:
+        wcsv.writerow(row)
+print('canvas %.1f x %.1f mm' % (LEFT + MAXW, H_CANVAS))
 
 tex = r'''\documentclass[border=1pt]{standalone}
 \usepackage[T1]{fontenc}

@@ -26,16 +26,5 @@ pad = 10
 a = a[max(0, ys.min() - pad):ys.max() + pad, max(0, xs.min() - pad):xs.max() + pad]
 
 out = Image.fromarray(a)
-# the cartoon is drawn for a ~60 mm width and is printed at ~20 mm, so thicken the strokes by
-# ~1.5 px at the source scale to keep them visible (2x upscale, 3 px dilation, resample back)
-from PIL import ImageFilter
-w0, h0 = out.size
-big = out.resize((w0 * 2, h0 * 2), Image.LANCZOS).filter(ImageFilter.MinFilter(7))
-out = big.resize((w0, h0), Image.LANCZOS)
-# darken the mid-tones so the grey G-tetrad planes survive the downscale to ~17 mm
-arr = np.asarray(out).astype(np.float32)
-arr = np.where(arr < 250, np.clip(arr * 0.78, 0, 255), 255.0)
-out = Image.fromarray(arr.astype(np.uint8))
 out.save(OUT)
-print('kras_g4_schematic.png', out.size, '| aspect', round(out.width / out.height, 3),
-      '| dpi at 17 mm:', int(out.width / (17 / 25.4)))
+print('kras_g4_schematic.png', out.size, '| aspect', round(out.width / out.height, 3))

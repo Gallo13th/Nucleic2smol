@@ -120,6 +120,7 @@ SRC = os.path.abspath('figures/figure4_noletters.pdf')
 SRC_W, SRC_H = 237.8, 279.0
 
 body = []
+PLACED = []
 
 
 def img_put(x, top, w, h, path_or_trim):
@@ -132,10 +133,14 @@ def img_put(x, top, w, h, path_or_trim):
     else:
         inc = f'\\includegraphics[width={w:.2f}mm]{{{path_or_trim}}}'
     body.append(f'\\put({x:.2f},{y:.2f}){{{inc}}}')
+    PLACED.append({'x_mm': round(x, 2), 'y_from_bottom_mm': round(y, 2), 'w_mm': round(w, 2), 'h_mm': round(h, 2),
+                   'source': path_or_trim if isinstance(path_or_trim, str) else SRC,
+                   'crop_mm_left_right_top_bottom': path_or_trim if isinstance(path_or_trim, tuple) else ''})
     return y, h
 
 
 def letter_put(letter, x, y, h):
+    PLACED.append({'panel': letter, 'letter_x_mm': round(x, 2), 'letter_y_from_bottom_mm': round(y + h + 1.4, 2)})
     body.append(f'\\put({x:.2f},{y + h + 1.4:.2f})'
                 f'{{\\fontsize{{9}}{{10}}\\selectfont\\bfseries {letter}}}')
 
@@ -212,6 +217,16 @@ tex = f'''\\documentclass[10pt]{{article}}
 \\end{picture}
 \\end{document}
 '''
+import csv, json
+with open('docs/clivia_8hze/figures/figure5_placements.csv', 'w', newline='') as fh:
+    wcsv = csv.DictWriter(fh, fieldnames=['panel', 'letter_x_mm', 'letter_y_from_bottom_mm', 'x_mm', 'y_from_bottom_mm',
+                                          'w_mm', 'h_mm', 'source', 'crop_mm_left_right_top_bottom'], extrasaction='ignore')
+    wcsv.writeheader()
+    groups = [g for g in PLACED if 'panel' in g]
+    items = [g for g in PLACED if 'panel' not in g]
+    for letter_row, item in zip(groups, items):
+        row = dict(item); row.update({k: v for k, v in letter_row.items()})
+        wcsv.writerow(row)
 tex_path = f'{OUT}/figure5_kras.tex'
 open(tex_path, 'w').write(tex)
 subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error',

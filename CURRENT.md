@@ -916,3 +916,18 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   1191 x 549 px, ~1800 dpi at the print width.
 - Inset enlarged to the largest collision-free box in panel g (upper right, clear of the fitted curve and all data
   points); DC50 annotation remains in the empty lower-left corner.
+
+## 2026-11-30 — Hand-off pack for manual figure assembly
+
+- `deliverables/NA2smol_figure_handoff_2026-11-30.zip` contains, for Figures 4 and 5, every sub-panel artwork,
+  a placement table (millimetres, origin top-left) and a labelled preview showing each panel box and coordinate:
+  - Figure 4 (178.7 x 101.7 mm): panels a-f as PNG/PDF, plus the untrimmed Al-1 structure drawing.
+  - Figure 5 (183.0 x 243.0 mm): panels a-e cut out of the artist artwork `figure4_noletters_full.pdf` (crop
+    windows recorded), plus f, g, h; `panel_g_tht_noG4.pdf` is the same ThT panel without the G4 cartoon, and the
+    G4 artwork is supplied both as the original 1420 x 716 file and as the prepared panel PNG.
+- Panel letters: Helvetica/Arial bold 9 pt, 1.4 mm above the top-left corner; titles 7 pt regular, 3.6 mm to the
+  right of the letter (this is what the previews show).
+- `scripts/build_handoff_pack.py` regenerates the pack from `figure4_placements.csv` / `figure5_placements.csv`,
+  which the two assembly scripts now emit.
+- The G4 preparation was reduced to trim + white flatten (no dilation, no tone shift) so the author can place the
+  artwork at its own scale.
