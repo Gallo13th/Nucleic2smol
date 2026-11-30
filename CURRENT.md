@@ -869,3 +869,9 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 - `scripts/make_fig4_insets.py` now draws only the structure; `MAXW` in `assemble_main_figure.py` set to 174 mm so the
   stitched canvas stays within the 178 mm print width (now 178.7 x 101.7 mm).
 - Figure 4 caption unchanged in substance (panel c description already matched the source artwork).
+
+## 2026-11-30 — Figure 4 inset: shorter, heavier bonds and a larger label
+
+- `scripts/make_fig4_insets.py`: `fixedBondLength` 110 -> 64 (shorter bonds), `bondLineWidth` 14 -> 22 (heavier
+  strokes), label font 120/100 -> 132/112, so the structure reads clearly at its ~20 mm print size. The dark-pixel
+  fraction of the drawing rises from 0.125 to 0.168.

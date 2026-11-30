@@ -24,13 +24,13 @@ mol = Chem.RemoveHs(mol)
 W, H = 40, 34
 d = rdMolDraw2D.MolDraw2DCairo(int(W * 28), int(H * 28))
 o = d.drawOptions()
-o.bondLineWidth = 14
-o.fixedBondLength = 110
+o.bondLineWidth = 22
+o.fixedBondLength = 64
 o.padding = 0.02
 o.addStereoAnnotation = False
 o.useBWAtomPalette()
-o.maxFontSize = 120
-o.minFontSize = 100
+o.maxFontSize = 132
+o.minFontSize = 112
 o.rotate = 180
 rdMolDraw2D.PrepareAndDrawMolecule(d, mol)
 d.FinishDrawing()
