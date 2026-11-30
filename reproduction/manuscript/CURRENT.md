@@ -740,3 +740,32 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   no undefined references, Extended Data 10 pp, Supplementary 9 pp, no errors.
 - The package does not include the submission documents (cover letter, Editorial Policy Checklist, Source Data),
   which are uploaded separately, nor the figure-generation scripts and data, which live in the code repository.
+
+## 2026-11-29 — Repository moved to Gallo13th/NA2smol
+
+- The manuscript now points at `https://github.com/Gallo13th/NA2smol` in both the Data and Code availability
+  statements (the reproduction commit `5bd3a6b` is unchanged and is present in that repository's history); the
+  Reporting Summary/Editorial Policy Checklist was updated the same way.
+- New remote layout: `main` is the Overleaf-linked manuscript project (initial Overleaf import), `manuscript` is the
+  manuscript mirror branch pushed from `overleaf-git/`, and `paper-release` carries the full analysis repository.
+  The old `Gallo13th/NA2mol` remote is no longer used.
+- All three branches were pushed to the new repository and the analysis-host checkout was repointed at it.
+
+## 2026-11-30 — Three-way merge of the co-authors' rewrite (abstract, introduction, Fig. 1 caption, discussion, wet lab)
+
+- A subagent was asked to reconcile three texts: our current manuscript (facts authoritative), the co-authors' Overleaf
+  rewrite (`reviews/collab_zip_sn-article-revised.tex`) and their earlier draft (`reviews/AbsIntro_collaborators.docx`).
+  The detailed comparison is in `reviews/collaborator_comparison.md` and the merge plan in `reviews/polish_merged.md`.
+- **Adopted from the co-authors:** the "two knowledge-transfer strategies" framing (abstract, introduction, discussion);
+  the explicit rationale for why protein-trained generators fail to transfer; the four labelled groups of the Fig. 1
+  caption; a four-paragraph Discussion.
+- **Rejected (documented in `reviews/polish_merged.md`, section D):** the 245-word duplicate "Overview" Results
+  subsection; the claim that NA2smol outperforms on pose-relaxation RMSD and SEI (paired P = 1.00 and 0.35); the claim
+  that the overlap audit "confirms robustness" (recovery falls 0.218 to 0.053); the two-compound combinatorial-library
+  Clivia story; the point-cloud "aligned latent space" description of the alignment loss; the dropped 457/274/7 and
+  356/382 breakdowns; the `mysinger2012directory` key; and the older Methods, Fig. 5h caption, URL and funding text.
+- **Wet-lab Results expanded by ~1.9x** in both case studies (Clivia 94 to 178 words, KRAS 83 to 157), adding the assay
+  format, reagent concentrations, instrument settings, replication structure and statistical test so the experiments can
+  be followed without the Methods; every number is unchanged.
+- Current counts: abstract 148 words, introduction 563, results 1,506, discussion 506, main text 2,575 (limit 3,500);
+  31 pages; 0 errors, 0 undefined references.
