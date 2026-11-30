@@ -821,3 +821,51 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   lands inside any caption in the main manuscript, the Extended Data or the Supplementary Information.
 - Main manuscript: text 1-25, figures 26-30, 30 pages; Extended Data 10 pp; Supplementary Information 10 pp.
 - In-text references are unchanged because the `\label`s travel with the figures.
+
+## 2026-11-30 — Syncing the Overleaf project
+
+- Two ways to update the Overleaf project; both now carry the current sources.
+- **Git route (preferred):** the `manuscript` branch was updated to commit `025587b`, which contains the current
+  `sn-article-revised.tex` (author contributions + figures at the end), `supplementary.tex`, the new
+  `si_algorithm_sampling.tex`, all other include files, the six referenced figure PDFs plus `figures/ed_figure*.pdf`,
+  `sn-jnl.cls`, `bst/` and `sn-bibliography.bib`. In Overleaf: Menu → Sync → Git → Pull (branch `manuscript`).
+- **Upload route:** `deliverables/NA2smol_overleaf_2026-11-30.zip` (4.6 MB, sources only) — a complete project; verified to
+  build 30 / 10 / 10 pages with no errors. If uploading only the changed file, that is just `sn-article-revised.tex`
+  (author contributions and the figure relocation); `supplementary.tex` and `si_algorithm_sampling.tex` were already in the
+  branch since the previous sync.
+
+## 2026-11-30 — Model renamed to Nucleic2smol
+
+- Every mention of the model in the manuscript, Extended Data, Supplementary Information, figure captions, table
+  headers and the submission documents now reads **Nucleic2smol** (86 occurrences in the LaTeX sources alone).
+- Figs 2 and 3 were regenerated rather than patched: `analysis/style.py` now maps the internal data key `RNA2smol`
+  to the display label `Nucleic2smol` (the keys themselves are unchanged, so no table or CSV had to be rewritten),
+  and `scripts`-side scripts were re-run on the analysis host. Fig. 2 was rescaled to the 180 mm print width.
+- Cover letter, Editorial Policy Checklist, reporting summary and `Source_Data.xlsx` (39 cells) were updated; the
+  DOCX files were re-exported to PDF.
+- **The GitHub repository keeps its name `NA2smol`**, so the Data and Code availability URLs are unchanged
+  (`https://github.com/Gallo13th/NA2smol`) and the two remaining "NA2smol" strings in the manuscript PDF are those URLs.
+- Overleaf `manuscript` branch updated to `d5ad8cb`; deliverables package renamed `Nucleic2smol_overleaf_2026-11-30.zip`.
+
+## 2026-11-30 — Figure 4 redesigned (panel c becomes the assay schematic; structure becomes an inset)
+
+- The oversized standalone structure panel is gone. Panel **c** is now a cartoon of the displacement assay drawn
+  in `scripts/make_fig4_insets.py`: the Clivia hairpin with a bound fluorogenic dye (orange star, glowing) is
+  competed by Al-1 (grey hexagon), and the released dye (faded grey star) no longer fluoresces.
+- The 2,4-diphenylquinoline structure is redrawn by RDKit with thicker bonds, a shorter fixed bond length and the
+  orientation of the reference drawing, and pasted as an inset in the lower-left corner of the competition panel
+  (**d**), clear of the dose-response curve; the IC50 legend moved to the upper right.
+- `assemble_main_figure.py` layout: a/b/c on the first row, d/e/f on the second; canvas 178.7 x 111.0 mm.
+- Figure 4 caption updated for the new **c** and the inset in **d**; `figures/figure5_clivia.pdf` replaced.
+
+## 2026-11-30 — Figure 4 panel c now uses the experimental schematic from the composite
+
+- Panel c is no longer hand-drawn: `scripts/crop_schematic_from_tif.py` crops the schematic block (Clivia hairpin
+  with the bound dye, arrow with the compound, hairpin with the compound and the released dye) from the
+  experimental composite `Clivia-Competition(1).tif` (3509 x 2481), trims the white margin and writes
+  `docs/clivia_8hze/figures/panels/panel_schematic.png` (828 x 391 px, ~500 dpi at print width).
+- Only the schematic is taken; the compound structures, imaging and dose-response curves in the same composite are
+  already covered by panels b-f, and the Al-1 structure stays as the inset in panel d.
+- `scripts/make_fig4_insets.py` now draws only the structure; `MAXW` in `assemble_main_figure.py` set to 174 mm so the
+  stitched canvas stays within the 178 mm print width (now 178.7 x 101.7 mm).
+- Figure 4 caption unchanged in substance (panel c description already matched the source artwork).

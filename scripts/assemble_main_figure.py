@@ -10,7 +10,7 @@ from PIL import Image
 
 PANELS = 'docs/clivia_8hze/figures/panels'
 OUT = 'docs/clivia_8hze/figures'
-MAXW = 178.0
+MAXW = 174.0
 ROW_GAP = 11.0
 COL_GAP = 7.0
 LEFT = 2.0
