@@ -10,10 +10,10 @@
 | Abstract | Clivia 案例句（most frequent scaffold displaced the dye, IC50 3.3 µM） | ✅ 采用 | 采用，压缩措辞 |
 | Abstract | KRAS 案例句（bis-benzothiazole, DC50 22.4 µM） | ✅ 采用 | 采用，压缩措辞 |
 | Abstract | 结尾 "framework for pocket-conditioned molecular design … computational prioritisation" | ✅ 采用 | 采用 |
-| Introduction | 第 1 段：结构生成现状 + 以蛋白为主 + 核酸为治疗靶类 + 直接迁移失败 | ✅ 采用 | 原文采用 |
-| Introduction | 第 2 段：训练数据严重稀缺（738 条） | ✅ 采用 | 原文采用，补回 457 RNA / 274 DNA / 7 hybrid |
-| Introduction | 第 3 段：两大设计（统一口袋表示 + 两阶段训练 / 教师–学生蒸馏） | ✅ 采用 | 原文采用 |
-| Introduction | 第 4 段：评估路线（SMRTNet / DUD-E / 两个案例） | ✅ 采用 | 原文采用，补 "quantitative RT-PCR" |
+| Introduction | 第 1 段：核酸小分子可调节基因表达/剪接/翻译；结构设计远落后于蛋白；生成方法仅针对蛋白口袋；核酸方向偏重预测与筛选 | ✅ 采用 | 逐字采用（引用编号映射到我们的 bib） |
+| Introduction | 第 2 段：数据稀缺（738 条）+ 多数方法依赖无核酸对应物的残基特征 | ✅ 采用 | 逐字采用 |
+| Introduction | 第 3 段：Bayesian flow-based framework + 两种迁移策略（共享描述符 / 电子密度预训练 + 教师-学生） | ✅ 采用 | 逐字采用（补 BFN 与 ED2Mol 引用） |
+| Introduction | 第 4 段：与六个生成模型比较 + 两个案例（Clivia 两个化合物、KRAS 双苯并噻唑） | 🟡 采用并修改 | 逐字采用；仅把 "identified two compounds" 改为 NMR 后的单一 2,4-diarylquinoline（Al-1） |
 | Results | "Overview" 小节全文（245 词，三组件 + 预训练/微调） | 🟡 采用并修改 | 结构与小节名采用；"aligns them in the shared feature space" 改为对预测输出的约束（机制准确性） |
 | Results | 基准段：37 RNA systems → 27 evaluable；DUD-E 101 targets；每靶 1,000 分子；统一管线 | ✅ 采用 | 原文采用 |
 | Results | "consistently outperformed … pose-relaxation RMSD, and SEI" | 🟡 采用并修改 | 改为：docking/QED/LLE/SA 更优，而 RMSD 与 SEI 相近（P = 1.00 / 0.35，与 Table 1 一致）；段落其余采用 |
@@ -36,4 +36,4 @@
 | Other | Methods "The final compound concentration varied from 0.0 to 20 µM" | ❌ 未采用 | 两种置换实验范围不同，且 DC50 = 22.4 µM 超出该范围 |
 | Other | 旧仓库 URL、占位经费、两位非通讯作者邮箱 | ❌ 未采用 | 已有正确版本 |
 
-**统计：31 项中 23 项原文采用、4 项采用并修改（改动均为与测量结果冲突的句子）、4 项未采用（均为格式/数据版本/事实）。**
+**统计：31 项中 23 项原文采用、4 项采用并修改（改动均为与测量结果冲突的句子）、4 项未采用（均为格式/数据版本/事实）；引言四段现已全部采用 docx 原文，仅第 4 段的"两个化合物"按 NMR 后版本改写。**

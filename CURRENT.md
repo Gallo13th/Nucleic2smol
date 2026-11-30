@@ -956,3 +956,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 - `reviews/response_to_absintro_author.md` records, for the judge, what was adopted, the twelve items that were not
   and why (contradicted measurements, outdated experiments, duplicate material, journal limits), and the two places
   still open for their preferred wording.
+
+## 2026-11-30 — Introduction replaced by the co-author's `AbsIntro.docx` text
+
+- The four Introduction paragraphs now follow the docx version verbatim (not the earlier Overleaf rewrite): the
+  nucleic-acid small-molecule opener, the scarcity + residue-feature barrier paragraph, the "Here we present
+  Nucleic2smol, a Bayesian flow-based framework … two transfer strategies" paragraph, and the evaluation/case-study
+  paragraph. Citation placeholders were mapped to our keys ([9,10] → childsdisney2022rna, g4ldb2025; [1–4,7,8] → the
+  four protein generators; [11–16] → the six nucleic-acid works; [17,18] → PDB, CrossDocked; the 738-record dataset
+  sentence carries the dataset citations; ED pretraining carries ed2mol2025).
+- The only edit: "identified two compounds" → the post-NMR single 2,4-diarylquinoline (Al-1) sentence.
+- Title lost the model name; main text 2,778 words, abstract 147, 31 pages.
