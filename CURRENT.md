@@ -882,3 +882,15 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   bondLineWidth = 19, fixedBondLength = 70 and, decisively, `multipleBondOffset` = 0.25 (RDKit default 0.15), so the
   inner line of every double bond sits well clear of the ring bond (gap ~2 x 0.25 x 70 - 19 px); label font 126/106.
   Dark-pixel fraction is back to 0.135 (between the light 0.125 and the over-bold 0.168).
+
+## 2026-11-30 — KRAS DNA G-quadruplex schematic added to Figure 5
+
+- `scripts/crop_g4_schematic_from_tif.py` takes the G-quadruplex cartoon (four stacked planes, dashed loops, 3' and 5'
+  ends marked) from the left third of the experimental composite `修正.tif`, trims the white margin, and lifts the
+  contrast slightly (the source is a CMYK scan of line art).
+- The cartoon sits as an inset in the free upper-right corner of panel **g** (the ThT displacement assay, which is the
+  assay that reports G4 binding), clear of the fitted curve; the DC50 annotation moved to the empty lower-left corner so
+  nothing overlaps.
+- Figure 5 caption for panel g now reads "... three independent measurements per concentration; inset, schematic of the
+  KRAS promoter DNA G-quadruplex with its 3' and 5' ends marked."
+- Figure 5 still 183 x 243 mm (included at 140 mm), 8 panels.
