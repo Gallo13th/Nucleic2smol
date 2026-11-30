@@ -931,3 +931,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   which the two assembly scripts now emit.
 - The G4 preparation was reduced to trim + white flatten (no dilation, no tone shift) so the author can place the
   artwork at its own scale.
+
+## 2026-11-30 — Figure 5g uses the panel supplied by the experimental side
+
+- `handoff/figure5/source_panels/panel_g_tht_noG4.pdf` was replaced with the experimental side's own panel g,
+  which already carries the G-quadruplex cartoon at full resolution (1296 x 622 image; matplotlib page).
+- That artwork sits inside a nested Form XObject, which pdfTeX does not pick up when the page is included
+  directly (the cartoon silently disappeared). The panel is therefore placed as a 1200 dpi raster
+  (`docs/clivia_8hze/figures/panel_g_tht_final.png`, 2760 x 2580 px), which reproduces the supplied artwork
+  exactly; `make_kras_figure5.py` prefers that raster and falls back to the generated panel g otherwise.
+- The panel is 3.6 mm taller than the slot it replaces, so it reaches ~3.4 mm below panel e; the letter and the
+  gap to panel h are unaffected.

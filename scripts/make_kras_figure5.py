@@ -194,7 +194,14 @@ body.append(r'\put(%.2f,%.2f){\color{tealbox}\circle*{1.5}}' % (_xr - 13.2, _ly 
 
 RX = ML + GRID_W + 14.0
 G_W, G_H = 50.0, 43.1
-y, h = img_put(RX, ROW3_TOP, G_W, G_H, os.path.abspath(f'{OUT}/panel_g_tht.pdf'))
+# panel g is used as delivered by the experimental side when present (it already carries the
+# G-quadruplex artwork at full resolution), otherwise the script-generated panel is used
+# prefer the raster of the experimental side's panel: its G-quadruplex artwork is a nested
+# image that does not survive PDF-page inclusion, so the panel is placed as a 1200 dpi PNG
+G_PANEL = f'{OUT}/panel_g_tht_final.png'
+if not os.path.exists(G_PANEL):
+    G_PANEL = f'{OUT}/panel_g_tht.pdf'
+y, h = img_put(RX, ROW3_TOP, G_W, G_H, os.path.abspath(G_PANEL))
 letter_put('g', RX, y, h)
 H_TOP = ROW3_TOP + G_H + 12.0
 H_W, H_H = 46.0, 43.0

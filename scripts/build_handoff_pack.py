@@ -99,6 +99,8 @@ def main():
             shutil.copy2(src, f5 / 'source_panels')
     shutil.copy2(COMBINED, f5 / 'source_combined/figure4_noletters_full.pdf')
     shutil.copy2(PAN / 'panel_g_tht_noG4.pdf', f5 / 'source_panels/panel_g_tht_noG4.pdf')
+    if (FIG / 'panel_g_tht_final.png').exists():
+        shutil.copy2(FIG / 'panel_g_tht_final.png', f5 / 'source_panels/panel_g_tht_supplied_1200dpi.png')
     (f5 / 'g4_artwork').mkdir()
     shutil.copy2(ROOT / 'figures/sources/dna_g4_supplied.webp', f5 / 'g4_artwork')
     shutil.copy2(PAN / 'kras_g4_schematic.png', f5 / 'g4_artwork/kras_g4_schematic_prepared.png')
