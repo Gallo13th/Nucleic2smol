@@ -833,3 +833,16 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   build 30 / 10 / 10 pages with no errors. If uploading only the changed file, that is just `sn-article-revised.tex`
   (author contributions and the figure relocation); `supplementary.tex` and `si_algorithm_sampling.tex` were already in the
   branch since the previous sync.
+
+## 2026-11-30 — Model renamed to Nucleic2smol
+
+- Every mention of the model in the manuscript, Extended Data, Supplementary Information, figure captions, table
+  headers and the submission documents now reads **Nucleic2smol** (86 occurrences in the LaTeX sources alone).
+- Figs 2 and 3 were regenerated rather than patched: `analysis/style.py` now maps the internal data key `RNA2smol`
+  to the display label `Nucleic2smol` (the keys themselves are unchanged, so no table or CSV had to be rewritten),
+  and `scripts`-side scripts were re-run on the analysis host. Fig. 2 was rescaled to the 180 mm print width.
+- Cover letter, Editorial Policy Checklist, reporting summary and `Source_Data.xlsx` (39 cells) were updated; the
+  DOCX files were re-exported to PDF.
+- **The GitHub repository keeps its name `NA2smol`**, so the Data and Code availability URLs are unchanged
+  (`https://github.com/Gallo13th/NA2smol`) and the two remaining "NA2smol" strings in the manuscript PDF are those URLs.
+- Overleaf `manuscript` branch updated to `d5ad8cb`; deliverables package renamed `Nucleic2smol_overleaf_2026-11-30.zip`.
