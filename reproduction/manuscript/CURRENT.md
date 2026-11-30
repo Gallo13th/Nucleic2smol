@@ -846,3 +846,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 - **The GitHub repository keeps its name `NA2smol`**, so the Data and Code availability URLs are unchanged
   (`https://github.com/Gallo13th/NA2smol`) and the two remaining "NA2smol" strings in the manuscript PDF are those URLs.
 - Overleaf `manuscript` branch updated to `d5ad8cb`; deliverables package renamed `Nucleic2smol_overleaf_2026-11-30.zip`.
+
+## 2026-11-30 — Figure 4 redesigned (panel c becomes the assay schematic; structure becomes an inset)
+
+- The oversized standalone structure panel is gone. Panel **c** is now a cartoon of the displacement assay drawn
+  in `scripts/make_fig4_insets.py`: the Clivia hairpin with a bound fluorogenic dye (orange star, glowing) is
+  competed by Al-1 (grey hexagon), and the released dye (faded grey star) no longer fluoresces.
+- The 2,4-diphenylquinoline structure is redrawn by RDKit with thicker bonds, a shorter fixed bond length and the
+  orientation of the reference drawing, and pasted as an inset in the lower-left corner of the competition panel
+  (**d**), clear of the dose-response curve; the IC50 legend moved to the upper right.
+- `assemble_main_figure.py` layout: a/b/c on the first row, d/e/f on the second; canvas 178.7 x 111.0 mm.
+- Figure 4 caption updated for the new **c** and the inset in **d**; `figures/figure5_clivia.pdf` replaced.
