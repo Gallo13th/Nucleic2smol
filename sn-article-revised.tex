@@ -235,26 +235,10 @@ The baseline was trained with the primary Bayesian-flow losses only. Pretrain-On
 
 \subsubsection{Sampling}
 
-At inference, the model reverses the Bayesian flow from a prior (\(\boldsymbol{\mu}_{\text{coord}} = \mathbf{0}\), \(\boldsymbol{\theta}_{\text{type}} = \mathbf{1}/K\)) over \(N = 1000\) steps:
+At inference, the model reverses the Bayesian flow from a prior (\(\boldsymbol{\mu}_{\text{coord}} = \mathbf{0}\), \(\boldsymbol{\theta}_{\text{type}} = \mathbf{1}/K\)) over \(N = 1000\) steps (Supplementary Algorithm~1).
 
-\begin{algorithm}[H]
-\caption{NA2smol sampling}
-\label{alg:sampling}
-\begin{algorithmic}
-\State Initialise \(\boldsymbol{\mu}_{\text{coord}}^{(0)} = \mathbf{0}\), \(\boldsymbol{\theta}_{\text{type}}^{(0)} = \mathbf{1}/K\)
-\For{\(i = 1\) to \(N\)}
- \State \(t = i/N\)
- \State \(\hat{\mathbf{x}}^{(i)}, \hat{\mathbf{e}}^{(i)} = \text{Model}(\boldsymbol{\mu}_{\text{coord}}^{(i-1)}, \boldsymbol{\theta}_{\text{type}}^{(i-1)}, t, \text{condition})\)
- \State Draw the output atom-type class \(k \sim \hat{\mathbf{e}}^{(i)}\) (bookkeeping only; not fed back into the state)
- \State \(\boldsymbol{\mu}_{\text{coord}}^{(i)} \gets \gamma(t_{\text{next}}) \hat{\mathbf{x}}^{(i)} + \sqrt{\gamma(t_{\text{next}})(1-\gamma(t_{\text{next}}))}\, \boldsymbol{\epsilon}_{\text{coord}}\), with \(t_{\text{next}} = i/N\), \(\gamma(t)=1-\sigma_1^{2t}\), \(\boldsymbol{\epsilon}_{\text{coord}} \sim \mathcal{N}(\mathbf{0},\mathbf{I})\)
- \State \(\boldsymbol{\theta}_{\text{type}}^{(i)} \gets \mathrm{softmax}\bigl(\beta_1 t_{\text{next}}^2 (K \hat{\mathbf{e}}^{(i)} - \mathbf{1}) + \sqrt{\beta_1 t_{\text{next}}^2 K}\, \boldsymbol{\epsilon}_{\text{type}}\bigr)\), with \(\boldsymbol{\epsilon}_{\text{type}} \sim \mathcal{N}(\mathbf{0},\mathbf{I})\)
-\EndFor
-\State \(\hat{\mathbf{x}}_{\text{final}}, \hat{\mathbf{e}}_{\text{final}} = \text{Model}(\boldsymbol{\mu}_{\text{coord}}^{(N)}, \boldsymbol{\theta}_{\text{type}}^{(N)}, t=1, \text{condition})\)
-\State \Return \(\hat{\mathbf{x}}_{\text{final}}, \hat{\mathbf{e}}_{\text{final}}\)
-\end{algorithmic}
-\end{algorithm}
 
-Algorithm~\ref{alg:sampling} describes the sampling strategy used for the reported results. Each state is refreshed in closed form from the model's own predictions \((\hat{\mathbf{x}}^{(i)}, \hat{\mathbf{e}}^{(i)})\) evaluated at the next time step \(t_{\text{next}}=i/N\). Run-to-run variability enters through the Gaussian draws \(\boldsymbol{\epsilon}_{\text{coord}}\) and \(\boldsymbol{\epsilon}_{\text{type}}\) at each step, through the random seed, and, in the unconstrained path, through the ligand-size draw described below. All benchmark results use unconstrained generation from the target pocket.
+Each state is refreshed in closed form from the model's own predictions \((\hat{\mathbf{x}}^{(i)}, \hat{\mathbf{e}}^{(i)})\) evaluated at the next time step \(t_{\text{next}}=i/N\). Run-to-run variability enters through the Gaussian draws \(\boldsymbol{\epsilon}_{\text{coord}}\) and \(\boldsymbol{\epsilon}_{\text{type}}\) at each step, through the random seed, and, in the unconstrained path, through the ligand-size draw described below. All benchmark results use unconstrained generation from the target pocket.
 
 The number of ligand heavy atoms \(n_{\text{heavy}}\) is set before sampling. For the RNA test-set and DUD-E benchmark generations, \(n_{\text{heavy}}\) is drawn from a piecewise-Gaussian size model. Specifically, the cavity volume of the conditioning pocket selects a bin in a table of per-bin means and standard deviations compiled from the heavy-atom counts of ligands in PDB structures (RNA and protein tables compiled separately). The value \(n_{\text{heavy}}\) is then drawn from that Gaussian and clamped to the interval of 1.5 standard deviations around the bin mean. The same table is used during training and generation, so generated sizes follow the empirical heavy-atom distribution of the training ligands.
 

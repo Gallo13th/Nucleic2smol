@@ -24,7 +24,7 @@
 \end{center}
 
 \vspace{1.0em}
-\noindent This file documents the design of the fixed-atom generation mode, implementation and reproducibility details, the provenance of the KRAS ligand, the forward-pass specification, the chemical-overlap audit and the target-specificity control, together with the six supplementary tables. Extended Data figures and tables are provided separately.
+\noindent This file documents the design of the fixed-atom generation mode, implementation and reproducibility details, the provenance of the KRAS ligand, the forward-pass specification, the chemical-overlap audit and the target-specificity control, together with the six supplementary tables and the sampling algorithm. Extended Data figures and tables are provided separately.
 
 \vspace{0.6em}
 \noindent\textbf{Contents}
@@ -45,6 +45,7 @@ Supplementary Table 3 & Training-scaffold overlap of screened molecules \\
 Supplementary Table 4 & PDB entry modality and verified split counts \\
 Supplementary Table 5 & Chemical overlap of benchmark reference and generated molecules with the training data \\
 Supplementary Table 6 & DNA sequences used in this study \\
+Supplementary Algorithm 1 & NA2smol sampling procedure \\
 \bottomrule
 \end{tabular}\end{center}
 \clearpage
@@ -55,4 +56,6 @@ Supplementary Table 6 & DNA sequences used in this study \\
 \input{si_table_overlap}
 \clearpage
 \input{si_table_dna_sequences}
+\clearpage
+\input{si_algorithm_sampling}
 \end{document}
