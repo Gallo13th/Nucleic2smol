@@ -894,3 +894,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 - Figure 5 caption for panel g now reads "... three independent measurements per concentration; inset, schematic of the
   KRAS promoter DNA G-quadruplex with its 3' and 5' ends marked."
 - Figure 5 still 183 x 243 mm (included at 140 mm), 8 panels.
+
+## 2026-11-30 — G4 artwork re-cut at print quality
+
+- The first G4 crop was made with PIL's equation-based CMYK->RGB conversion, which rendered the line art pale grey,
+  and it kept the strokes at source weight; at the 17 mm print size the drawing looked soft.
+- `scripts/crop_g4_schematic_from_tif.py` now (i) converts through the TIF's embedded ICC profile (Japan Color 2001
+  Coated -> sRGB), (ii) anchors the tone range so lines are black and the background white, (iii) upscales 3x, dilates
+  the strokes by 7 px at that scale to compensate for the 3.4x reduction to print size, and (iv) resamples to
+  1100 x 514 px (~1600 dpi at the final width); the PNG is saved as RGB so imshow does not apply a colormap.
+- The inset was enlarged within the free upper-right corner of panel g and nudged clear of the fitted curve.
+- Verified at 500 dpi: the four stacked planes, the crossing strands and both 3' and 5' labels read cleanly.
