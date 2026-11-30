@@ -81,13 +81,6 @@ Although protein and nucleic-acid pockets differ in composition and structural o
 
 We evaluate generated molecules on an RNA test set assembled with the SMRTnet method \cite{smrtnet2026} using target-level reference recovery and a multi-objective screening cascade, and assess protein-benchmark behaviour on the Directory of Useful Decoys, Enhanced (DUD-E) \cite{dude2012} under the same pipeline while comparing training configurations. We then apply the generator to the Clivia fluorogenic aptamer, select the most frequently generated scaffold by conjugation and scaffold counting, and test it in competition and live-cell imaging assays, and finally post-process a generated library to prioritise candidates for the KRAS promoter G-quadruplex and test one compound in a ThT displacement assay and quantitative RT-PCR.
 
-\begin{figure}[!htbp]
-\centering
-\centerline{\includegraphics[width=180mm]{figures/figure1_nbt.pdf}}
-\caption{Workflow, training and candidate-prioritisation strategy of NA2smol. \textbf{Data preparation} (top left). Pretraining uses a ligand-only library ($\sim$2.4~M molecules) represented as pharmacophore-labelled ligand ED maps, while fine-tuning uses protein--ligand ($\sim$127~k) and nucleic-acid--ligand complexes (738 curated records: 356 training and 382 validation; Supplementary Tables~5 and~9). \textbf{Unified physicochemical representation} (top centre). A self-supervised ED encoder maps four-class pharmacophore-labelled ligand ED (neither, HBD only, HBA only, or both) to an ED point cloud, while a shared pocket encoder maps protein or nucleic-acid pockets to an all-atom physicochemical point cloud (partial charge, hybridisation, van der Waals radii and pharmacophore label) feeding the shared BFN generator (Methods). \textbf{Auxiliary alignment objectives} (bottom left). Constrained learning on the predicted outputs aligns the pocket-conditioned student with the frozen ED teacher on coordinates and atom-type distributions, while contrastive learning acts on flow states during ED pretraining ($d(z_i,z_{i+\Delta})$ and $d_{\mathrm{iff}}(z_i,z_j)$) and across teacher and student views for the full model during fine-tuning ($d(z_{\mathrm{ED}},z_{\mathrm{lig}})$). \textbf{De novo generation and screening} (right). Conditioned on a target pocket, the shared generator samples candidate ligands, which can optionally undergo library expansion and multi-objective virtual screening (drug-likeness, synthetic accessibility, docking score and RNAsmol score) to prioritise compounds for experimental follow-up. Schematic time $T$ runs opposite to sampling time $t$ in Methods ($T=1-t$). LigED, ligand electron density; NA, nucleic acid; HBD and HBA, hydrogen-bond donor and acceptor; VdW, van der Waals.}
-\label{overview}
-\end{figure}
-
 \section{Results}\label{sec2}
 
 \subsection{Experimental design}
@@ -95,13 +88,6 @@ We evaluate generated molecules on an RNA test set assembled with the SMRTnet me
 Following the continuous-space Bayesian-flow formulation of MolCRAFT \cite{molcraft2024}, NA2smol progressively corrupts ligand atomic coordinates and atom-type distributions and reconstructs them conditional on the noisy ligand state and the conditioning point cloud (Methods). After stage-one pretraining on pharmacophore-labelled ligand electron-density clouds to obtain a frozen teacher, stage-two fine-tuning aligns the pocket-conditioned student to that teacher on protein--ligand and nucleic-acid--ligand complexes via output-level coordinate and atom-type constraints plus cross-view contrastive learning; at inference, only the target pocket physicochemical point cloud is supplied.
 
 \subsection{Transferable pocket-conditioned generation on RNA and protein targets}
-
-\begin{figure}[!htbp]
-\centering
-\makebox[\textwidth][c]{\includegraphics[width=180mm]{figures/figure2_nbt.pdf}}
-\caption{Paired benchmark evaluation on the DUD-E protein benchmark and the RNA test set (27 shared evaluable RNA targets). a, DUD-E method-by-metric rank grid across seven axes (Dock., docking score; RMSD after pose relaxation; QED, quantitative estimate of drug-likeness; SA, synthetic accessibility score; SEI, surface efficiency index; ECFP4, extended-connectivity fingerprint similarity; and Strain, conformational strain energy). Bubble diameter and shade encode method rank on each axis from best (largest, darkest) to worst (smallest, palest) across NA2smol and six external generators (MolCRAFT, Pocket2Mol, ED2Mol, DiffSBDD, GraphBP and FLAG). Axis definitions are in Methods, raw medians in Table~1 and normalised scores in Extended Data Table~8. b, DUD-E reference-ligand recovery over the fixed 101-target reference universe; missing valid output counts as unrecovered, as on the ECFP4 axis in panel a. c, DUD-E screening retention as absolute target counts over method-specific outputs (85--102 targets per method) across the four-tier cascade (Methods). d, RNA test-set method-by-metric rank grid corresponding to panel a. e,f, RNA test-set reference-ligand recovery (e) and screening retention (f) across the 27 shared evaluable targets. g, Internal scaffold diversity: unique Bemis--Murcko \cite{bemis1996} scaffolds as a percentage of each method's distinct generated molecules (solid bars, RNA test set; hatched bars, DUD-E). h, Per-target candidate coverage under the most stringent filter on the RNA test set (retained molecule counts on a logarithmic colour scale).}
-\label{benchmark_pair_fig}
-\end{figure}
 
 We evaluated the RNA test set and the DUD-E protein benchmark in parallel using the same metrics and screening logic (Fig.~2). The RNA test set comprises 37 RNA pocket--ligand systems; after validity filtering, 27 shared evaluable targets remained (the same set for every method, 1,000 molecules per pocket), and all valid molecules with negative docking scores entered the downstream evaluation. We compared NA2smol with six external structure-based generators, MolCRAFT, Pocket2Mol, ED2Mol, DiffSBDD \cite{diffsbdd2024}, GraphBP \cite{liu2023graphbp} and FLAG \cite{zhang2023flag}, each run with its published protein-oriented checkpoint under the same docking, filtering and evaluation pipeline (Methods).
 
@@ -113,27 +99,17 @@ Exact identity between generated molecules and fine-tuning ligands was rare on b
 
 Separation was largest under a four-tier virtual-screening cascade combining docking score, drug-likeness, synthetic accessibility, surface efficiency and conformational strain (thresholds in Methods; Fig.~2f): NA2smol retention was higher at every tier, in molecule counts and target coverage, and under the most stringent tier it retained 239 molecules across 17 of the 27 evaluable targets (0.68\% of 35,358 valid generations), with ten targets returning no molecule.
 
-
-
 Single-metric strengths did not translate into multi-objective retention. MolCRAFT performed well on docking score and pose-relaxation RMSD, and ED2Mol on QED and strain, consistent with transferable steric priors and with fragment-based, density-conditioned construction; yet under the most stringent tier they retained 19 molecules across 2 targets and 13 across 4, respectively, and Pocket2Mol one molecule in one target.
 
 After the +SEI gate, NA2smol spanned 5,671 unique Bemis--Murcko scaffolds \cite{bemis1996} on the RNA test set and 24,270 on DUD-E, 8.1-fold and 2.9-fold the largest baseline count (Pocket2Mol, 700; MolCRAFT, 8,316; Fig.~2g; Extended Data Table~2). At matched library size, the RNA advantage disappeared and the DUD-E advantage reversed (Supplementary Table~1). Raw scaffold counts therefore track screening yield rather than library-wide chemical diversity.
 
 \subsection{The training components act on different candidate properties}
 
-\begin{figure}[!htbp]
-\centering
-\makebox[\textwidth][c]{\includegraphics[width=180mm]{figures/figure3_nbt.pdf}}
-\caption{Comparison of NA2smol training configurations on the RNA test set (four configurations, $n=27$ targets per configuration). a, Ablation profile across the same seven metrics as Fig.~2d (docking, RMSD, QED, SA, SEI and Strain as retention-curve integrals; ECFP4 recovery as its raw area); a larger radial distance means better performance. b, Reference-ligand recovery: targets with at least one molecule reaching the ECFP4-Tanimoto similarity threshold. c, Targets with at least one retained molecule through the screening cascade. d, Per-target smina docking-score distributions. e, Per-target conformational strain energy (PoseCheck \cite{harris2023posecheck}) on a $\log_{10}$ scale; labels give the median of per-target medians in kcal~mol$^{-1}$, with medians at the $10^{4}$ bound labelled $>10,000$. f, Differences in retained molecule counts between successive configurations (waterfall); bars show incremental gain and the dashed line the cumulative total. g, ECFP4 recovery across similarity-filtered target subsets (four panels): recovery rank of each method on the three target sets (all actives, 27; fine-tuning-similar actives removed, 18; pretraining-library-similar actives removed, 14), with method colours keyed on the left axis and vertical position giving the rank (1 = best); NA2smol recovery curves on the same three target sets; and recovery curves of all seven methods on the fine-tuning-similar-removed and pretraining-similar-removed subsets (fraction of eligible targets with at least one molecule above the ECFP4-Tanimoto similarity threshold; Extended Data Table~6). For e, strain values above $10^{4}$~kcal~mol$^{-1}$ and failed evaluations were set to $10^{4}$~kcal~mol$^{-1}$; in d,e, boxes show the interquartile range, centre lines medians and points target-level medians.}
-\label{ablation_fig}
-\end{figure}
-
 We compared four configurations on the RNA test set, forming a ladder across the auxiliary objectives: the baseline uses the same architecture with only the primary Bayesian-flow losses active; Pretrain-Only starts from the pretrained weights without a teacher checkpoint, so neither alignment nor contrastive learning is applied; Pretrain+Constrain adds electron-density-teacher to pocket-student alignment; and the full model adds the cross-view contrastive loss on top of that alignment.
 
 Pretrain-Only showed the largest change in docking score relative to the baseline (mean of per-target means, $-6.559$ to $-7.456$~kcal~mol$^{-1}$; Extended Data Table~3) but at a cost in conformational plausibility: its strain energies were far higher than those of the other configurations (Fig.~3e), with 48.5\% of molecules above the $10^{4}$~kcal~mol$^{-1}$ censoring bound, against none for ED2Mol and 7.7--14.9\% for the other configurations (Extended Data Table~4). The high strain was therefore widespread rather than outlier-driven. Pretrain+Constrain markedly reduced strain while largely retaining the docking gain, and SA score and QED recovered towards the full model (Fig.~3a).
 
 Among the four configurations the full model had the most favourable multi-property profile (Fig.~3a). Final-tier retention rose from 7 molecules across 5 targets for the baseline to 11 across 5 for Pretrain-Only, 100 across 13 for Pretrain+Constrain and 239 across 17 for the full model (Fig.~3f; increments $+4$, $+89$ and $+139$ molecules).
-
 
 \subsection{The most frequent generated scaffold binds the Clivia aptamer pocket}
 
@@ -143,27 +119,11 @@ Conditioning NA2smol on this pocket produced 10,000 molecules in 100 sampling st
 
 We tested the selected 2,4-diarylquinoline scaffold (designated Al-1) in a solution fluorescence competition assay against the fluorogenic dye NBSI618 by titrating small aliquots of Al-1 stock solution into pre-formed complexes of NBSI618 (200~nM) and the Clivia aptamer (100~nM). Fluorescence intensity recorded at excitation and emission wavelengths of 510 and 618~nm decreased with concentration and fitted a four-parameter logistic model, giving an IC$_{50}$ of 3.29~$\mu$M ($n=16$ wells; Fig.~4d). To evaluate activity in living cells, HEK293T cells transfected with a Clivia-expressing plasmid were co-incubated with Hoechst~33342 (1~$\mu$g~ml$^{-1}$) and NBSI618 (0.1~$\mu$M) for 20~min before addition of Al-1 at 1~$\mu$M or 10~$\mu$M, and cellular fluorescence was imaged by spinning-disk confocal microscopy (37~$^\circ$C, 5\% CO$_2$; 561~nm excitation, 640~nm emission) and quantified in Fiji. Relative to untreated cells (Mock, 100\%), fluorescence fell to 43.4\% $\pm$ 2.1\% at 1~$\mu$M and 34.9\% $\pm$ 1.5\% at 10~$\mu$M (mean $\pm$ SEM over 93 cells per condition from a single representative experiment; Welch $t$-test versus Mock, Holm-corrected, both $P<10^{-4}$; Fig.~4e,f). Generation, filtering and scaffold counting therefore identified a scaffold that displaces the Clivia dye in solution and in cells.
 
-\begin{figure}[!htbp]
-\centering
-\makebox[\textwidth][c]{\includegraphics[width=178mm]{figures/figure5_clivia.pdf}}
-\caption{Structure-based generative design of fluorogenic ligands for the Clivia aptamer. \textbf{a}, The representative pocket (8HZE\_A109) with the crystal dye NI4; RNA is shown as a cartoon with a semi-transparent molecular surface and the ligand as sticks. \textbf{b}, Scaffold selection. Top: distribution of the largest sp$^{2}$-connected system in the 9,880 closed-shell, neutral generated molecules (grey, below the 20-atom cut; blue, at or above it). Bottom: scaffold repetition among the 1,080 retained molecules (846 Bemis--Murcko scaffolds), most of which occur once; the 2,4-diarylquinoline core occurs 15 times, more often than any other. \textbf{c}, Chemical structure of the 2,4-diarylquinoline scaffold (2,4-diphenylquinoline, designated Al-1). \textbf{d}, Competition dose--response for Al-1 (points, mean $\pm$ SD; line, four-parameter logistic fit). \textbf{e}, Representative confocal images of Clivia-aptamer-expressing cells treated with Al-1 (NBSI618 channel, Hoechst nuclear stain, merge); Mock, untreated. \textbf{f}, Quantification of cellular fluorescence from \textbf{e} (93 cells per condition; bars, mean; error bars, SEM; dots, individual cells; percentage of the Mock mean).}
-\label{clivia_case_fig}
-\end{figure}
-
 \subsection{NA2smol generation yields an experimentally validated ligand candidate for the KRAS promoter G-quadruplex}
 
 We applied the workflow to the KRAS promoter G-quadruplex (Fig.~5a; Methods). Library expansion and multi-objective scoring narrowed the 10,077 unique molecules generated for the BER102 site to 293 Tier-1 candidates (selection rule in Methods), of which 34 had PubChem records and 14 were vendor-listed (Fig.~5b--f).
 
 The top-ranked Tier-1 candidate, 2,2$'$-methylenebis(benzothiazole) (bis(benzo[$d$]thiazol-2-yl)methane; candidate 01 in Fig.~5f; PubChem compound identifier (CID) 74755, earning four of five RNAsmol votes), was purchased commercially after structural verification and tested experimentally. In a solution ThT fluorescence competition assay (Methods), aliquots of candidate 01 were added to ThT (200~nM) and annealed KRAS promoter G-quadruplex (100~nM in 10~mM Tris--HCl, 100~mM KCl, pH~7.4), with buffer-only and buffer-plus-dye controls. Fluorescence at 425/490~nm excitation/emission (5~nm slits; three independent measurements per concentration) decreased in a concentration-dependent manner, and a four-parameter logistic fit gave a DC$_{50}$ of 22.4~$\mu$M (Fig.~5g). In A549 cells (2~$\times$~10$^{5}$ cells per well, 24~h adherence) treated with candidate 01 for 8~h across three independent biological replicates measured in triplicate, SYBR Green quantitative RT-PCR showed a dose-dependent reduction of the KRAS transcript relative to GAPDH normalised to untreated control (Fig.~5h). Generation followed by post-processing therefore narrowed the 10,077-molecule library to a set of vendor-listed candidates and prioritised one for experimental evaluation.
-
-\begin{figure}[!htbp]
-\centering
-\makebox[\textwidth][c]{\includegraphics[width=140mm]{figures/figure5_kras.pdf}}
-\caption{Experimental validation of an NA2smol-derived ligand candidate for the KRAS promoter G-quadruplex. \textbf{a}, NA2smol generation at the BER102 site (7X8M), post-processing, candidate prioritisation and experimental testing. \textbf{b}, Fragment gate: smina score versus QED across pooled ring fragments (dashed lines: $-2.5$~kcal~mol$^{-1}$ and QED $=0.5$; additional gates in Methods). \textbf{c}, Product gate: QED versus SA across assembled products (dashed lines: QED $=0.5$ and SA $=2.16$). Teal denotes retained molecules in \textbf{b},\textbf{c}. \textbf{d}, Relaxed rDock score versus QED across dock-resolved products; Tier-1 candidates are teal and others grey. Dashed lines mark the rDock median and QED $=0.5$. \textbf{e}, RNAsmol votes versus rDock score; the dashed line marks three votes and vertical jitter is used. \textbf{f}, PubChem-recorded Tier-1 candidates ordered by votes (descending), rDock (ascending) and CID, drawn at uniform bond length and labelled with their vote count out of five. The framed structure is candidate 01 (CID 74755, four votes), which was tested experimentally; the others have three votes. \textbf{g}, ThT fluorescence response for candidate 01 with a four-parameter logistic fit; points and error bars show means and SDs from three independent measurements per concentration. \textbf{h}, KRAS transcript level measured by quantitative reverse-transcription PCR after treatment with the indicated concentrations of candidate 01, with GAPDH as internal reference (bars, mean; error bars, SD; open circles, individual measurements; three independent biological replicates, each measured in triplicate, normalised to the untreated control; dotted line, untreated control).}
-\label{kras_case_fig}
-\end{figure}
-
-
 
 \input{table_radar_values}
 
@@ -236,7 +196,6 @@ The baseline was trained with the primary Bayesian-flow losses only. Pretrain-On
 \subsubsection{Sampling}
 
 At inference, the model reverses the Bayesian flow from a prior (\(\boldsymbol{\mu}_{\text{coord}} = \mathbf{0}\), \(\boldsymbol{\theta}_{\text{type}} = \mathbf{1}/K\)) over \(N = 1000\) steps (Supplementary Algorithm~1).
-
 
 Each state is refreshed in closed form from the model's own predictions \((\hat{\mathbf{x}}^{(i)}, \hat{\mathbf{e}}^{(i)})\) evaluated at the next time step \(t_{\text{next}}=i/N\). Run-to-run variability enters through the Gaussian draws \(\boldsymbol{\epsilon}_{\text{coord}}\) and \(\boldsymbol{\epsilon}_{\text{type}}\) at each step, through the random seed, and, in the unconstrained path, through the ligand-size draw described below. All benchmark results use unconstrained generation from the target pocket.
 
@@ -388,8 +347,50 @@ L.G. designed the model and computational experiments, implemented the method an
 
 The authors declare no competing interests.
 
-
 \bibliography{sn-bibliography}
+
+\clearpage
+\pagestyle{empty}
+
+\begin{figure}[p]
+\centering
+\centerline{\includegraphics[width=180mm]{figures/figure1_nbt.pdf}}
+\caption{Workflow, training and candidate-prioritisation strategy of NA2smol. \textbf{Data preparation} (top left). Pretraining uses a ligand-only library ($\sim$2.4~M molecules) represented as pharmacophore-labelled ligand ED maps, while fine-tuning uses protein--ligand ($\sim$127~k) and nucleic-acid--ligand complexes (738 curated records: 356 training and 382 validation; Supplementary Tables~5 and~9). \textbf{Unified physicochemical representation} (top centre). A self-supervised ED encoder maps four-class pharmacophore-labelled ligand ED (neither, HBD only, HBA only, or both) to an ED point cloud, while a shared pocket encoder maps protein or nucleic-acid pockets to an all-atom physicochemical point cloud (partial charge, hybridisation, van der Waals radii and pharmacophore label) feeding the shared BFN generator (Methods). \textbf{Auxiliary alignment objectives} (bottom left). Constrained learning on the predicted outputs aligns the pocket-conditioned student with the frozen ED teacher on coordinates and atom-type distributions, while contrastive learning acts on flow states during ED pretraining ($d(z_i,z_{i+\Delta})$ and $d_{\mathrm{iff}}(z_i,z_j)$) and across teacher and student views for the full model during fine-tuning ($d(z_{\mathrm{ED}},z_{\mathrm{lig}})$). \textbf{De novo generation and screening} (right). Conditioned on a target pocket, the shared generator samples candidate ligands, which can optionally undergo library expansion and multi-objective virtual screening (drug-likeness, synthetic accessibility, docking score and RNAsmol score) to prioritise compounds for experimental follow-up. Schematic time $T$ runs opposite to sampling time $t$ in Methods ($T=1-t$). LigED, ligand electron density; NA, nucleic acid; HBD and HBA, hydrogen-bond donor and acceptor; VdW, van der Waals.}
+\label{overview}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=180mm]{figures/figure2_nbt.pdf}}
+\caption{Paired benchmark evaluation on the DUD-E protein benchmark and the RNA test set (27 shared evaluable RNA targets). a, DUD-E method-by-metric rank grid across seven axes (Dock., docking score; RMSD after pose relaxation; QED, quantitative estimate of drug-likeness; SA, synthetic accessibility score; SEI, surface efficiency index; ECFP4, extended-connectivity fingerprint similarity; and Strain, conformational strain energy). Bubble diameter and shade encode method rank on each axis from best (largest, darkest) to worst (smallest, palest) across NA2smol and six external generators (MolCRAFT, Pocket2Mol, ED2Mol, DiffSBDD, GraphBP and FLAG). Axis definitions are in Methods, raw medians in Table~1 and normalised scores in Extended Data Table~8. b, DUD-E reference-ligand recovery over the fixed 101-target reference universe; missing valid output counts as unrecovered, as on the ECFP4 axis in panel a. c, DUD-E screening retention as absolute target counts over method-specific outputs (85--102 targets per method) across the four-tier cascade (Methods). d, RNA test-set method-by-metric rank grid corresponding to panel a. e,f, RNA test-set reference-ligand recovery (e) and screening retention (f) across the 27 shared evaluable targets. g, Internal scaffold diversity: unique Bemis--Murcko \cite{bemis1996} scaffolds as a percentage of each method's distinct generated molecules (solid bars, RNA test set; hatched bars, DUD-E). h, Per-target candidate coverage under the most stringent filter on the RNA test set (retained molecule counts on a logarithmic colour scale).}
+\label{benchmark_pair_fig}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=180mm]{figures/figure3_nbt.pdf}}
+\caption{Comparison of NA2smol training configurations on the RNA test set (four configurations, $n=27$ targets per configuration). a, Ablation profile across the same seven metrics as Fig.~2d (docking, RMSD, QED, SA, SEI and Strain as retention-curve integrals; ECFP4 recovery as its raw area); a larger radial distance means better performance. b, Reference-ligand recovery: targets with at least one molecule reaching the ECFP4-Tanimoto similarity threshold. c, Targets with at least one retained molecule through the screening cascade. d, Per-target smina docking-score distributions. e, Per-target conformational strain energy (PoseCheck \cite{harris2023posecheck}) on a $\log_{10}$ scale; labels give the median of per-target medians in kcal~mol$^{-1}$, with medians at the $10^{4}$ bound labelled $>10,000$. f, Differences in retained molecule counts between successive configurations (waterfall); bars show incremental gain and the dashed line the cumulative total. g, ECFP4 recovery across similarity-filtered target subsets (four panels): recovery rank of each method on the three target sets (all actives, 27; fine-tuning-similar actives removed, 18; pretraining-library-similar actives removed, 14), with method colours keyed on the left axis and vertical position giving the rank (1 = best); NA2smol recovery curves on the same three target sets; and recovery curves of all seven methods on the fine-tuning-similar-removed and pretraining-similar-removed subsets (fraction of eligible targets with at least one molecule above the ECFP4-Tanimoto similarity threshold; Extended Data Table~6). For e, strain values above $10^{4}$~kcal~mol$^{-1}$ and failed evaluations were set to $10^{4}$~kcal~mol$^{-1}$; in d,e, boxes show the interquartile range, centre lines medians and points target-level medians.}
+\label{ablation_fig}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=178mm]{figures/figure5_clivia.pdf}}
+\caption{Structure-based generative design of fluorogenic ligands for the Clivia aptamer. \textbf{a}, The representative pocket (8HZE\_A109) with the crystal dye NI4; RNA is shown as a cartoon with a semi-transparent molecular surface and the ligand as sticks. \textbf{b}, Scaffold selection. Top: distribution of the largest sp$^{2}$-connected system in the 9,880 closed-shell, neutral generated molecules (grey, below the 20-atom cut; blue, at or above it). Bottom: scaffold repetition among the 1,080 retained molecules (846 Bemis--Murcko scaffolds), most of which occur once; the 2,4-diarylquinoline core occurs 15 times, more often than any other. \textbf{c}, Chemical structure of the 2,4-diarylquinoline scaffold (2,4-diphenylquinoline, designated Al-1). \textbf{d}, Competition dose--response for Al-1 (points, mean $\pm$ SD; line, four-parameter logistic fit). \textbf{e}, Representative confocal images of Clivia-aptamer-expressing cells treated with Al-1 (NBSI618 channel, Hoechst nuclear stain, merge); Mock, untreated. \textbf{f}, Quantification of cellular fluorescence from \textbf{e} (93 cells per condition; bars, mean; error bars, SEM; dots, individual cells; percentage of the Mock mean).}
+\label{clivia_case_fig}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=140mm]{figures/figure5_kras.pdf}}
+\caption{Experimental validation of an NA2smol-derived ligand candidate for the KRAS promoter G-quadruplex. \textbf{a}, NA2smol generation at the BER102 site (7X8M), post-processing, candidate prioritisation and experimental testing. \textbf{b}, Fragment gate: smina score versus QED across pooled ring fragments (dashed lines: $-2.5$~kcal~mol$^{-1}$ and QED $=0.5$; additional gates in Methods). \textbf{c}, Product gate: QED versus SA across assembled products (dashed lines: QED $=0.5$ and SA $=2.16$). Teal denotes retained molecules in \textbf{b},\textbf{c}. \textbf{d}, Relaxed rDock score versus QED across dock-resolved products; Tier-1 candidates are teal and others grey. Dashed lines mark the rDock median and QED $=0.5$. \textbf{e}, RNAsmol votes versus rDock score; the dashed line marks three votes and vertical jitter is used. \textbf{f}, PubChem-recorded Tier-1 candidates ordered by votes (descending), rDock (ascending) and CID, drawn at uniform bond length and labelled with their vote count out of five. The framed structure is candidate 01 (CID 74755, four votes), which was tested experimentally; the others have three votes. \textbf{g}, ThT fluorescence response for candidate 01 with a four-parameter logistic fit; points and error bars show means and SDs from three independent measurements per concentration. \textbf{h}, KRAS transcript level measured by quantitative reverse-transcription PCR after treatment with the indicated concentrations of candidate 01, with GAPDH as internal reference (bars, mean; error bars, SD; open circles, individual measurements; three independent biological replicates, each measured in triplicate, normalised to the untreated control; dotted line, untreated control).}
+\label{kras_case_fig}
+\end{figure}
+
 
 \newpage
 

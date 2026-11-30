@@ -810,3 +810,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   (fluorescence assays and quantitative RT-PCR); B.S., X.L. and Z.J.L. (supervision); closing sentence that all authors
   discussed the results and commented on the manuscript.
 - Mirrored in the Editorial Policy Checklist item 2.
+
+## 2026-11-30 — Figures moved to the end of the manuscript; page numbers suppressed there
+
+- On Overleaf (where the local repair script does not run) the class was still printing the page number onto the last
+  line of a float caption. All five figures are therefore typeset **after the reference list**, each on its own float
+  page, and `\pagestyle{empty}` is switched on at that point, so the figure pages carry no page numbers at all. The text
+  pages keep their numbers (1-25).
+- Verified with a build that deliberately skips `scripts/fix_page_numbers.py` — i.e. what Overleaf does: no page number
+  lands inside any caption in the main manuscript, the Extended Data or the Supplementary Information.
+- Main manuscript: text 1-25, figures 26-30, 30 pages; Extended Data 10 pp; Supplementary Information 10 pp.
+- In-text references are unchanged because the `\label`s travel with the figures.
