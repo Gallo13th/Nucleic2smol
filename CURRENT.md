@@ -875,3 +875,10 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 - `scripts/make_fig4_insets.py`: `fixedBondLength` 110 -> 64 (shorter bonds), `bondLineWidth` 14 -> 22 (heavier
   strokes), label font 120/100 -> 132/112, so the structure reads clearly at its ~20 mm print size. The dark-pixel
   fraction of the drawing rises from 0.125 to 0.168.
+
+## 2026-11-30 — Figure 4 inset: stroke weight eased, double-bond gap opened
+
+- The previous setting (bondLineWidth 22 at fixedBondLength 64) made the aromatic double bonds almost touch. Now
+  bondLineWidth = 19, fixedBondLength = 70 and, decisively, `multipleBondOffset` = 0.25 (RDKit default 0.15), so the
+  inner line of every double bond sits well clear of the ring bond (gap ~2 x 0.25 x 70 - 19 px); label font 126/106.
+  Dark-pixel fraction is back to 0.135 (between the light 0.125 and the over-bold 0.168).

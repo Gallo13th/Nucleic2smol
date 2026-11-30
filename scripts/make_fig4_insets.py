@@ -24,13 +24,14 @@ mol = Chem.RemoveHs(mol)
 W, H = 40, 34
 d = rdMolDraw2D.MolDraw2DCairo(int(W * 28), int(H * 28))
 o = d.drawOptions()
-o.bondLineWidth = 22
-o.fixedBondLength = 64
+o.bondLineWidth = 19
+o.fixedBondLength = 70
 o.padding = 0.02
 o.addStereoAnnotation = False
 o.useBWAtomPalette()
-o.maxFontSize = 132
-o.minFontSize = 112
+o.multipleBondOffset = 0.25   # wider gap between the two lines of an aromatic double bond
+o.maxFontSize = 126
+o.minFontSize = 106
 o.rotate = 180
 rdMolDraw2D.PrepareAndDrawMolecule(d, mol)
 d.FinishDrawing()
