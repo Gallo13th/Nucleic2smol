@@ -60,7 +60,7 @@ ax.text(0.04, 0.12, 'DC$_{50}$ = %.1f µM' % popt[2], transform=ax.transAxes,
         ha='left', fontsize=6.2, color=TEAL)
 # G-quadruplex cartoon (cropped from the experimental composite) in the free top-right corner
 from matplotlib import image as _mpimg
-_ins = ax.inset_axes([0.525, 0.60, 0.475, 0.385])
+_ins = ax.inset_axes([0.575, 0.535, 0.425, 0.445])
 _ins.imshow(_mpimg.imread('docs/clivia_8hze/figures/panels/kras_g4_schematic.png'))
 _ins.set_xticks([]); _ins.set_yticks([])
 for _sp in _ins.spines.values():

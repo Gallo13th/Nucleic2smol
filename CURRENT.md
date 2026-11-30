@@ -905,3 +905,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   1100 x 514 px (~1600 dpi at the final width); the PNG is saved as RGB so imshow does not apply a colormap.
 - The inset was enlarged within the free upper-right corner of panel g and nudged clear of the fitted curve.
 - Verified at 500 dpi: the four stacked planes, the crossing strands and both 3' and 5' labels read cleanly.
+
+## 2026-11-30 — G4 artwork replaced by the author's high-resolution file
+
+- The schematic now comes from `figures/sources/dna_g4_supplied.webp` (1420 x 716, supplied by the experimental
+  side) instead of a crop from the 300 dpi CMYK composite, so there is no upscaling and no CMYK conversion loss.
+- `scripts/prepare_g4_schematic.py` (replaces `crop_g4_schematic_from_tif.py`) flattens the page to pure white,
+  trims the margin, thickens the strokes (2x upscale, 7 px dilation, resample back, because the artwork is drawn for
+  ~60 mm and prints at ~20 mm) and darkens the mid-tones so the grey G-tetrad planes survive the reduction. Output
+  1191 x 549 px, ~1800 dpi at the print width.
+- Inset enlarged to the largest collision-free box in panel g (upper right, clear of the fitted curve and all data
+  points); DC50 annotation remains in the empty lower-left corner.
