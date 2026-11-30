@@ -942,3 +942,17 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   exactly; `make_kras_figure5.py` prefers that raster and falls back to the generated panel g otherwise.
 - The panel is 3.6 mm taller than the slot it replaces, so it reaches ~3.4 mm below panel e; the letter and the
   gap to panel h are unaffected.
+
+## 2026-11-30 — Figure 5: G-quadruplex gets its own panel; response to the draft's judge
+
+- Figure 5 right column restructured: **g** is now the G-quadruplex cartoon as a standalone panel (48 x 22.1 mm),
+  **h** the ThT dose-response (plain, no cartoon), **i** the qPCR bars, moved up; the g-h gap is 3 mm and h-i 4 mm,
+  so the column ends level with the molecule grid and the canvas stays 183 x 243 mm. Caption and the two in-text
+  references renumbered (Fig. 5h, Fig. 5i).
+- Three sentences from the co-authors' `AbsIntro.docx` adopted **[applied]**: the abstract's therapeutic-opportunity
+  opener (compressed, abstract now 143 words), the Introduction's opening sentence on nucleic-acid small molecules
+  (the duplicate clause was removed), and "Here we present Nucleic2smol, … that integrates two knowledge-transfer
+  strategies".
+- `reviews/response_to_absintro_author.md` records, for the judge, what was adopted, the twelve items that were not
+  and why (contradicted measurements, outdated experiments, duplicate material, journal limits), and the two places
+  still open for their preferred wording.
