@@ -802,3 +802,11 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   wet-lab design and writing); Z.J.L. (supervision of the study, model design, computational experiments and writing); plus
   the standard closing sentence that all authors discussed the results and commented on the manuscript.
 - The same text is recorded in the Editorial Policy Checklist item 2.
+
+## 2026-11-30 — Author contributions (final, short form)
+
+- Adopted the authors' short variant (64 words): L.G. (model and computational experiments, implementation, writing);
+  Y.L. (wet-lab experiments, designed and performed); W.Z. and J.C. (model design and writing); W.W. and Y.M.
+  (fluorescence assays and quantitative RT-PCR); B.S., X.L. and Z.J.L. (supervision); closing sentence that all authors
+  discussed the results and commented on the manuscript.
+- Mirrored in the Editorial Policy Checklist item 2.
