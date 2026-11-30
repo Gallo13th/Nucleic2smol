@@ -9,7 +9,7 @@ Recovery is defined by Eqs.~(9)--(10), evaluated on the ECFP4-Tanimoto window $0
 \textbf{Benchmark} & \textbf{Method} & \textbf{No filter} & \textbf{FT $\geq0.5$} & \textbf{PT $\geq0.5$} \\
 \midrule
 \multirow{7}{*}{RNA test set ($n=27$ / 18 / 14)}
-  & NA2smol    & \textbf{0.218} & \textbf{0.250} & 0.053 \\
+  & Nucleic2smol    & \textbf{0.218} & \textbf{0.250} & 0.053 \\
   & ED2Mol     & 0.077 & 0.106 & \textbf{0.085} \\
   & Pocket2Mol & 0.080 & 0.098 & 0.011 \\
   & MolCRAFT   & 0.059 & 0.026 & 0.039 \\
@@ -18,7 +18,7 @@ Recovery is defined by Eqs.~(9)--(10), evaluated on the ECFP4-Tanimoto window $0
   & GraphBP    & 0.004 & 0.000 & 0.000 \\
 \midrule
 \multirow{7}{*}{DUD-E ($n=84$ / 84 / 81)}
-  & NA2smol    & \textbf{0.692} & \textbf{0.578} & 0.238 \\
+  & Nucleic2smol    & \textbf{0.692} & \textbf{0.578} & 0.238 \\
   & DiffSBDD   & 0.447 & 0.447 & \textbf{0.455} \\
   & ED2Mol     & 0.514 & 0.436 & 0.171 \\
   & Pocket2Mol & 0.502 & 0.361 & 0.169 \\
@@ -28,7 +28,7 @@ Recovery is defined by Eqs.~(9)--(10), evaluated on the ECFP4-Tanimoto window $0
 \bottomrule
 \end{tabular}\end{center}
 
-Excluding targets whose actives resemble the fine-tuning partition leaves NA2smol ahead (0.250 against 0.106 on RNA; 0.578 against 0.436 on DUD-E). Excluding targets whose actives resemble the pretraining library changes the order: NA2smol falls to 0.053 on RNA (ED2Mol: 0.085) and 0.238 on DUD-E (DiffSBDD: 0.455). Because that filter removes targets whose chemistry the pretraining stage covers, a drop is expected.
+Excluding targets whose actives resemble the fine-tuning partition leaves Nucleic2smol ahead (0.250 against 0.106 on RNA; 0.578 against 0.436 on DUD-E). Excluding targets whose actives resemble the pretraining library changes the order: Nucleic2smol falls to 0.053 on RNA (ED2Mol: 0.085) and 0.238 on DUD-E (DiffSBDD: 0.455). Because that filter removes targets whose chemistry the pretraining stage covers, a drop is expected.
 
 \textbf{Panel B. RNA test-set training configurations}
 \begin{center}\footnotesize
@@ -37,7 +37,7 @@ Excluding targets whose actives resemble the fine-tuning partition leaves NA2smo
 \toprule
 \textbf{Configuration} & \textbf{No filter} & \textbf{FT $\geq0.5$} & \textbf{PT $\geq0.5$} \\
 \midrule
-Full NA2smol            & \textbf{0.218} & \textbf{0.250} & 0.053 \\
+Full Nucleic2smol            & \textbf{0.218} & \textbf{0.250} & 0.053 \\
 Pretrain+Constrain      & 0.132 & --- & --- \\
 Pretrain Only           & 0.035 & --- & --- \\
 No-pretraining baseline & 0.141 & --- & --- \\

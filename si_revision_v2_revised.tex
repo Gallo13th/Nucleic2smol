@@ -7,13 +7,13 @@ Existing outputs were filtered using docking score $<-8$~kcal~mol$^{-1}$, QED $>
 \textbf{Benchmark} & \textbf{Method} & \textbf{Matched molecules} & \textbf{Mean scaffolds} & \textbf{Sampling interval} \\
 \midrule
 \multirow{4}{*}{RNA test set}
-  & NA2smol    & \multirow{4}{*}{301} & 292.8 & [286, 298] \\
+  & Nucleic2smol    & \multirow{4}{*}{301} & 292.8 & [286, 298] \\
   & MolCRAFT   &                      & 287.0 & [287, 287] \\
   & Pocket2Mol &                      & 216.3 & [202, 229] \\
   & ED2Mol     &                      & 245.3 & [240, 251] \\
 \midrule
 \multirow{4}{*}{DUD-E}
-  & NA2smol    & \multirow{4}{*}{4,262} & 3,647.5 & [3,604, 3,688] \\
+  & Nucleic2smol    & \multirow{4}{*}{4,262} & 3,647.5 & [3,604, 3,688] \\
   & MolCRAFT   &                        & 4,046.6 & [4,023, 4,070] \\
   & Pocket2Mol &                        & 2,418.9 & [2,396, 2,442] \\
   & ED2Mol     &                        & 2,795.0 & [2,795, 2,795] \\
@@ -29,19 +29,19 @@ The curated complex list was cross-checked against the training and validation p
 \textbf{Subset} & \textbf{Method} & \textbf{Targets} & \textbf{Recovery} \\
 \midrule
 \multirow{4}{*}{All}
-  & NA2smol    & \multirow{4}{*}{27} & 0.218 \\
+  & Nucleic2smol    & \multirow{4}{*}{27} & 0.218 \\
   & MolCRAFT   &                     & 0.060 \\
   & Pocket2Mol &                     & 0.081 \\
   & ED2Mol     &                     & 0.078 \\
 \midrule
 \multirow{4}{*}{Exclude training IDs}
-  & NA2smol    & \multirow{4}{*}{25} & 0.235 \\
+  & Nucleic2smol    & \multirow{4}{*}{25} & 0.235 \\
   & MolCRAFT   &                     & 0.061 \\
   & Pocket2Mol &                     & 0.087 \\
   & ED2Mol     &                     & 0.084 \\
 \midrule
 \multirow{4}{*}{Exclude training and validation IDs}
-  & NA2smol    & \multirow{4}{*}{14} & 0.131 \\
+  & Nucleic2smol    & \multirow{4}{*}{14} & 0.131 \\
   & MolCRAFT   &                     & 0.069 \\
   & Pocket2Mol &                     & 0.034 \\
   & ED2Mol     &                     & 0.059 \\
@@ -49,7 +49,7 @@ The curated complex list was cross-checked against the training and validation p
 \end{tabular}\end{center}
 
 \section*{Supplementary Table 3 | Training-scaffold overlap of screened molecules}
-Percentages use unique retained molecules as the denominator and indicate whether their non-chiral Bemis--Murcko scaffold occurs in the fine-tuning training partition or ligand-only pretraining library. The comparison is asymmetric and stricter for NA2smol: every method's retained molecules are matched against NA2smol's fine-tuning and pretraining libraries; thus, the NA2smol row measures its own training chemistry while other rows measure overlap with NA2smol's. A baseline scoring lower than NA2smol generates chemistry less represented in NA2smol's training data, rather than chemistry avoiding its own training data. External generators' training sets are not covered.
+Percentages use unique retained molecules as the denominator and indicate whether their non-chiral Bemis--Murcko scaffold occurs in the fine-tuning training partition or ligand-only pretraining library. The comparison is asymmetric and stricter for Nucleic2smol: every method's retained molecules are matched against Nucleic2smol's fine-tuning and pretraining libraries; thus, the Nucleic2smol row measures its own training chemistry while other rows measure overlap with Nucleic2smol's. A baseline scoring lower than Nucleic2smol generates chemistry less represented in Nucleic2smol's training data, rather than chemistry avoiding its own training data. External generators' training sets are not covered.
 \begin{center}\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llccc@{}}
@@ -59,13 +59,13 @@ Percentages use unique retained molecules as the denominator and indicate whethe
 \multirow{4}{*}{DUD-E}
   & ED2Mol     & 4,262  & 20.2\% & 41.1\% \\
   & MolCRAFT   & 9,012  & 4.8\%  & 9.3\% \\
-  & NA2smol    & 32,400 & 13.5\% & 24.5\% \\
+  & Nucleic2smol    & 32,400 & 13.5\% & 24.5\% \\
   & Pocket2Mol & 5,039  & 7.7\%  & 14.9\% \\
 \midrule
 \multirow{4}{*}{RNA test set}
   & ED2Mol     & 343    & 19.5\% & 46.6\% \\
   & MolCRAFT   & 301    & 8.0\%  & 12.6\% \\
-  & NA2smol    & 6,618  & 7.2\%  & 12.9\% \\
+  & Nucleic2smol    & 6,618  & 7.2\%  & 12.9\% \\
   & Pocket2Mol & 1,523  & 18.5\% & 30.0\% \\
 \bottomrule
 \end{tabular}\end{center}

@@ -2,7 +2,7 @@
 
 \section*{Supplementary Note 1 | Generation with fixed atom subsets}
 
-NA2smol includes an optional fixed-subset generation mode that retains specified atom positions and types (Algorithm~\ref{alg:constrained}). All reported benchmarks and both experimental case studies (the Clivia aptamer and the KRAS G-quadruplex) use unconstrained generation from the target pocket without fixed ligand fragments (Methods).
+Nucleic2smol includes an optional fixed-subset generation mode that retains specified atom positions and types (Algorithm~\ref{alg:constrained}). All reported benchmarks and both experimental case studies (the Clivia aptamer and the KRAS G-quadruplex) use unconstrained generation from the target pocket without fixed ligand fragments (Methods).
 
 For scaffold-based redesign, this mode conditions generation on a subset of atoms with fixed positions and types (the fixed subset). The fixed atoms are made to follow the same forward Bayesian-flow dynamics used during training, whereas the remaining (free) atoms are generated through the standard reverse sampling process. Algorithm~\ref{alg:constrained} gives the corresponding fixed-code procedure.
 
@@ -37,7 +37,7 @@ For scaffold-based redesign, this mode conditions generation on a subset of atom
     \State $\boldsymbol{\theta}_{\text{type}}^{\text{input}} \gets \boldsymbol{\theta}_{\text{type}}^{\text{fixed}}[i-1, \mathbf{m}]$ on $\mathbf{m}$; $\boldsymbol{\theta}_{\text{type}}^{(i-1)}[\neg \mathbf{m}]$ elsewhere
 
     \State \textbf{Model prediction on the full graph} (fixed atoms included):
-    \State $\hat{\mathbf{X}}^{(i)}, \hat{\mathbf{p}}_0^{(i)} \gets \text{NA2smol}(\boldsymbol{\mu}_{\text{coord}}^{\text{input}}, \boldsymbol{\theta}_{\text{type}}^{\text{input}}, t, \mathcal{P})$
+    \State $\hat{\mathbf{X}}^{(i)}, \hat{\mathbf{p}}_0^{(i)} \gets \text{Nucleic2smol}(\boldsymbol{\mu}_{\text{coord}}^{\text{input}}, \boldsymbol{\theta}_{\text{type}}^{\text{input}}, t, \mathcal{P})$
 
     \State \textbf{Sample atom types} for output bookkeeping:
     \State $k \sim \mathrm{Categorical}(\hat{\mathbf{p}}_0^{(i)})$;\quad $k[\mathbf{m}] \gets$ fixed classes of $\mathbf{T}_{\text{fixed}}$
@@ -51,7 +51,7 @@ For scaffold-based redesign, this mode conditions generation on a subset of atom
 \EndFor
 
 \State \textbf{Final prediction at $t = 1$} with inputs assembled from $\boldsymbol{\mu}^{\text{fixed}}[T, \mathbf{m}]$, $\boldsymbol{\theta}^{\text{fixed}}[T, \mathbf{m}]$ and the final free-atom states:
-\State $\hat{\mathbf{X}}_{\text{final}}, \hat{\mathbf{p}}_{0,\text{final}} \gets \text{NA2smol}(\boldsymbol{\mu}_{\text{coord}}^{\text{input}}, \boldsymbol{\theta}_{\text{type}}^{\text{input}}, 1, \mathcal{P})$
+\State $\hat{\mathbf{X}}_{\text{final}}, \hat{\mathbf{p}}_{0,\text{final}} \gets \text{Nucleic2smol}(\boldsymbol{\mu}_{\text{coord}}^{\text{input}}, \boldsymbol{\theta}_{\text{type}}^{\text{input}}, 1, \mathcal{P})$
 
 \State \Return $\hat{\mathbf{X}}_{\text{final}}$, $\hat{\mathbf{p}}_{0,\text{final}}$ (seed atoms read out as $\mathbf{X}_{\text{fixed}}$, $\mathbf{T}_{\text{fixed}}$)
 \end{algorithmic}
@@ -77,8 +77,8 @@ Recovery can be decomposed into the part explained by generic similarity to refe
 the part that depends on which target a molecule was generated for. We computed the difference
 between the observed recovery and its value under shuffled molecule-to-target assignment (1,000
 permutations), which isolates the second part. On the protein benchmark the largest difference
-was for DiffSBDD (0.077 against a null of 0.380) followed by NA2smol (0.019 against 0.637); on the
-RNA test set NA2smol gave the largest (0.037 against 0.180), with the remaining methods between
+was for DiffSBDD (0.077 against a null of 0.380) followed by Nucleic2smol (0.019 against 0.637); on the
+RNA test set Nucleic2smol gave the largest (0.037 against 0.180), with the remaining methods between
 $-0.076$ and $0.019$. These differences are small for every method, and we do not read them as
 evidence of a difference in target selectivity. Separating selectivity from the composition of the
 generated library would require comparing the similarity of molecules generated for different
