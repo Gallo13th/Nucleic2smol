@@ -769,3 +769,67 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   be followed without the Methods; every number is unchanged.
 - Current counts: abstract 148 words, introduction 563, results 1,506, discussion 506, main text 2,575 (limit 3,500);
   31 pages; 0 errors, 0 undefined references.
+
+## 2026-11-30 — Algorithm moved to the Supplementary Information
+
+- Display-item question resolved in the safe direction: the NMI format allows "up to 6 items (figures and/or tables)",
+  and an algorithm float is a numbered, typeset display object that editors count with boxes and tables. The main
+  manuscript therefore keeps exactly six display items (Figs 1-5 + Table 1) and the algorithm no longer sits among them.
+- `Algorithm 1 | NA2smol sampling` was removed from the Methods and now appears as **Supplementary Algorithm 1** in
+  `si_algorithm_sampling.tex`, wired into the Supplementary master after Table 6 and listed in the SI contents table;
+  the SI now runs to 10 pages. The Methods refer to it once ("... over N = 1000 steps (Supplementary Algorithm 1)").
+- The explanation that used to sit under the float (closed-form state refresh, sources of run-to-run variability) stays
+  in the Methods; the SI carries only a one-sentence lead-in plus the pseudocode, so nothing is duplicated.
+- Main manuscript is now 30 pages (was 31).
+
+## 2026-11-30 — Overleaf package refreshed
+
+- `deliverables/NA2smol_overleaf_2026-11-30.zip` (4.6 MB, 34 files, sources only): the three masters, 26 included
+  `.tex` files including the new `si_algorithm_sampling.tex`, `sn-jnl.cls`, `bst/sn-mathphys-num.bst`,
+  `sn-bibliography.bib`, the six referenced figure PDFs, `OVERLEAF.md` and a README describing the project state
+  (six display items in the main text, the algorithm in the SI, manual numbering, do-not-rescale figures).
+- Verified by unzipping into an empty directory and compiling as Overleaf does: main 30 pp with BibTeX and no
+  undefined references, Extended Data 10 pp, Supplementary 10 pp, no errors. The previous 11-29 package was removed.
+- The `manuscript` branch on GitHub (the one the Overleaf project should sync with) was updated to the same sources;
+  `main` and `paper-release` are at the same commit, 72027ef.
+
+## 2026-11-30 — Author contributions
+
+- The placeholder in the back matter is replaced by a Nature Portfolio-style statement that uses initials and states
+  each role once, in author order: L.G. (model design, computational experiments, implementation, writing); Y.L. (wet-lab
+  design, fluorescence competition assays); W.Z. and J.C. (model design and manuscript writing); W.W. and Y.M.
+  (fluorescence-based assays and quantitative RT-PCR); B.S. (supervision of model design and writing); X.L. (supervision of
+  wet-lab design and writing); Z.J.L. (supervision of the study, model design, computational experiments and writing); plus
+  the standard closing sentence that all authors discussed the results and commented on the manuscript.
+- The same text is recorded in the Editorial Policy Checklist item 2.
+
+## 2026-11-30 — Author contributions (final, short form)
+
+- Adopted the authors' short variant (64 words): L.G. (model and computational experiments, implementation, writing);
+  Y.L. (wet-lab experiments, designed and performed); W.Z. and J.C. (model design and writing); W.W. and Y.M.
+  (fluorescence assays and quantitative RT-PCR); B.S., X.L. and Z.J.L. (supervision); closing sentence that all authors
+  discussed the results and commented on the manuscript.
+- Mirrored in the Editorial Policy Checklist item 2.
+
+## 2026-11-30 — Figures moved to the end of the manuscript; page numbers suppressed there
+
+- On Overleaf (where the local repair script does not run) the class was still printing the page number onto the last
+  line of a float caption. All five figures are therefore typeset **after the reference list**, each on its own float
+  page, and `\pagestyle{empty}` is switched on at that point, so the figure pages carry no page numbers at all. The text
+  pages keep their numbers (1-25).
+- Verified with a build that deliberately skips `scripts/fix_page_numbers.py` — i.e. what Overleaf does: no page number
+  lands inside any caption in the main manuscript, the Extended Data or the Supplementary Information.
+- Main manuscript: text 1-25, figures 26-30, 30 pages; Extended Data 10 pp; Supplementary Information 10 pp.
+- In-text references are unchanged because the `\label`s travel with the figures.
+
+## 2026-11-30 — Syncing the Overleaf project
+
+- Two ways to update the Overleaf project; both now carry the current sources.
+- **Git route (preferred):** the `manuscript` branch was updated to commit `025587b`, which contains the current
+  `sn-article-revised.tex` (author contributions + figures at the end), `supplementary.tex`, the new
+  `si_algorithm_sampling.tex`, all other include files, the six referenced figure PDFs plus `figures/ed_figure*.pdf`,
+  `sn-jnl.cls`, `bst/` and `sn-bibliography.bib`. In Overleaf: Menu → Sync → Git → Pull (branch `manuscript`).
+- **Upload route:** `deliverables/NA2smol_overleaf_2026-11-30.zip` (4.6 MB, sources only) — a complete project; verified to
+  build 30 / 10 / 10 pages with no errors. If uploading only the changed file, that is just `sn-article-revised.tex`
+  (author contributions and the figure relocation); `supplementary.tex` and `si_algorithm_sampling.tex` were already in the
+  branch since the previous sync.
