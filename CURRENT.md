@@ -792,3 +792,13 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   undefined references, Extended Data 10 pp, Supplementary 10 pp, no errors. The previous 11-29 package was removed.
 - The `manuscript` branch on GitHub (the one the Overleaf project should sync with) was updated to the same sources;
   `main` and `paper-release` are at the same commit, 72027ef.
+
+## 2026-11-30 — Author contributions
+
+- The placeholder in the back matter is replaced by a Nature Portfolio-style statement that uses initials and states
+  each role once, in author order: L.G. (model design, computational experiments, implementation, writing); Y.L. (wet-lab
+  design, fluorescence competition assays); W.Z. and J.C. (model design and manuscript writing); W.W. and Y.M.
+  (fluorescence-based assays and quantitative RT-PCR); B.S. (supervision of model design and writing); X.L. (supervision of
+  wet-lab design and writing); Z.J.L. (supervision of the study, model design, computational experiments and writing); plus
+  the standard closing sentence that all authors discussed the results and commented on the manuscript.
+- The same text is recorded in the Editorial Policy Checklist item 2.
