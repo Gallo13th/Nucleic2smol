@@ -781,3 +781,14 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 - The explanation that used to sit under the float (closed-form state refresh, sources of run-to-run variability) stays
   in the Methods; the SI carries only a one-sentence lead-in plus the pseudocode, so nothing is duplicated.
 - Main manuscript is now 30 pages (was 31).
+
+## 2026-11-30 — Overleaf package refreshed
+
+- `deliverables/NA2smol_overleaf_2026-11-30.zip` (4.6 MB, 34 files, sources only): the three masters, 26 included
+  `.tex` files including the new `si_algorithm_sampling.tex`, `sn-jnl.cls`, `bst/sn-mathphys-num.bst`,
+  `sn-bibliography.bib`, the six referenced figure PDFs, `OVERLEAF.md` and a README describing the project state
+  (six display items in the main text, the algorithm in the SI, manual numbering, do-not-rescale figures).
+- Verified by unzipping into an empty directory and compiling as Overleaf does: main 30 pp with BibTeX and no
+  undefined references, Extended Data 10 pp, Supplementary 10 pp, no errors. The previous 11-29 package was removed.
+- The `manuscript` branch on GitHub (the one the Overleaf project should sync with) was updated to the same sources;
+  `main` and `paper-release` are at the same commit, 72027ef.
