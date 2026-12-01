@@ -967,3 +967,15 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
   sentence carries the dataset citations; ED pretraining carries ed2mol2025).
 - The only edit: "identified two compounds" → the post-NMR single 2,4-diarylquinoline (Al-1) sentence.
 - Title lost the model name; main text 2,778 words, abstract 147, 31 pages.
+
+## 2026-12-01 — The manuscript moved to its own repository
+
+- New repository **`Gallo13th/Nucleic2smol-paper`** (branch `main`, commit `81e8b1b`) holds the paper only: the three
+  masters and their include files, `sn-jnl.cls`, `bst/`, the bibliography, the six figure PDFs used, `OVERLEAF.md`,
+  a README with the build instructions, and `submission/` (cover letter, Editorial Policy Checklist, Reporting
+  Summary, Source Data workbook).
+- Verified by cloning the remote fresh and compiling: main document 31 pp (0 errors, 0 undefined references),
+  Extended Data 10 pp, Supplementary Information 10 pp.
+- The Overleaf git bridge should now point at `Nucleic2smol-paper` / `main` instead of the code repository.
+- `NA2smol` keeps its `main`/`paper-release` history unchanged (code, data, reproduction package, figure pipelines);
+  the manuscript copy at its root stays as a mirror so the figure scripts keep working.
