@@ -1,9 +1,0 @@
-panel,letter_x_mm,letter_y_from_bottom_mm,x_mm,y_from_bottom_mm,w_mm,h_mm,source,crop_mm_left_right_top_bottom
-a,4.0,236.4,4.0,182.93,175.0,52.07,/Users/letiangao/Documents/RNA2smol_paper/figures/figure4_noletters.pdf,"(10.5, 226.6, 10.5, 74.8)"
-b,4.0,177.33,4.0,125.93,41.1,50.0,/Users/letiangao/Documents/RNA2smol_paper/figures/figure4_noletters.pdf,"(6.5, 60.1, 94.1, 159.3)"
-c,50.1,177.33,50.1,125.93,37.42,50.0,/Users/letiangao/Documents/RNA2smol_paper/figures/figure4_noletters.pdf,"(68.9, 117.7, 94.1, 159.3)"
-d,92.53,177.33,92.53,125.93,37.35,50.0,/Users/letiangao/Documents/RNA2smol_paper/figures/figure4_noletters.pdf,"(126.8, 175.5, 94.1, 159.3)"
-e,134.87,177.33,134.87,125.93,35.35,50.0,/Users/letiangao/Documents/RNA2smol_paper/figures/figure4_noletters.pdf,"(187.1, 233.2, 94.1, 159.3)"
-f,4.0,120.33,4.0,4.13,115.0,114.8,/Users/letiangao/Documents/RNA2smol_paper/docs/clivia_8hze/figures/panel_f_grid.pdf,
-g,133.0,120.33,133.0,75.83,50.0,43.1,/Users/letiangao/Documents/RNA2smol_paper/docs/clivia_8hze/figures/panel_g_tht_final.png,
-h,133.0,65.23,133.0,20.83,46.0,43.0,/Users/letiangao/Documents/RNA2smol_paper/docs/clivia_8hze/figures/kras_qpcr_panel_h.pdf,

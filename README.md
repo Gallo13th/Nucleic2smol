@@ -78,17 +78,10 @@ A step-by-step guide for reproducing the target molecules is provided in
 
 ## Manuscript
 
-The LaTeX sources of the manuscript are at the repository root and are linked to the Overleaf project:
-
-| File | Role |
-|---|---|
-| `sn-article-revised.tex` | main document (main text, Methods, Figures 1–5, Table 1) |
-| `extended_data.tex` | Extended Data (Fig. 1, Tables 1–9) |
-| `supplementary.tex` | Supplementary Information (Notes 1–6, Tables 1–6) |
-| `figures/`, `bst/`, `sn-jnl.cls`, `sn-bibliography.bib` | artwork, class and bibliography style |
-
-Rebuild the three submission PDFs with `bash reproduction/manuscript/scripts/build_submission_files.sh`;
-editing conventions and the Overleaf settings are in [`OVERLEAF.md`](OVERLEAF.md).
+The manuscript and its submission files live in **[Gallo13th/Nucleic2smol-paper](https://github.com/Gallo13th/Nucleic2smol-paper)**
+(branch `main`); this repository holds the code, the benchmark data, the reproduction package and the figure-generation
+scripts. Index of every document: [`MANUSCRIPT.md`](MANUSCRIPT.md) and
+[`reproduction/manuscript/README.md`](reproduction/manuscript/README.md).
 
 ## Training
 

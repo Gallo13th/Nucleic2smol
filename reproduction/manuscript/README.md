@@ -1,47 +1,27 @@
-# NA2smol manuscript — Overleaf project
+# Manuscript
 
-Bridging protein and nucleic-acid pockets via shared physicochemical representations for 3D molecular
-generation with NA2smol
+The manuscript is **not** stored in this repository any more. It lives in its own repository, so that the code,
+the benchmark data and the paper can be versioned independently:
 
-## What is here
+> **https://github.com/Gallo13th/Nucleic2smol-paper** (branch `main`)
 
-| File | Role |
+## Direct index
+
+| Document | File in the paper repository |
 |---|---|
-| `sn-article-revised.tex` | **main file** — manuscript: main text, Methods, Figures 1–5, Table 1, back matter |
-| `extended_data.tex` | Extended Data master (Extended Data Fig. 1 + Extended Data Tables 1–9) |
-| `supplementary.tex` | Supplementary Information master (Notes 1–6, Tables 1–6) |
-| `sn-jnl.cls`, `bst/sn-mathphys-num.bst` | Springer Nature LaTeX class and bibliography style |
-| `sn-bibliography.bib` | references |
-| `figures/` | the five main figure PDFs and the Extended Data figure |
-| `si_*.tex`, `ed_table1.tex`, `supplementary_notes_revised.tex`, `table_radar_values.tex`, `table_overlap.tex` | section and table files included by the three masters |
+| Main manuscript | [`sn-article-revised.tex`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/sn-article-revised.tex) — compiled: [`sn-article-revised.pdf`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/sn-article-revised.pdf) |
+| Extended Data | [`extended_data.tex`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/extended_data.tex) — compiled: [`extended_data.pdf`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/extended_data.pdf) |
+| Supplementary Information | [`supplementary.tex`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/supplementary.tex) — compiled: [`supplementary.pdf`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/supplementary.pdf) |
+| Figures 1–5 | [`figures/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/figures) |
+| Cover letter, Editorial Policy Checklist, Reporting Summary, Source Data | [`submission/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/submission) |
+| Adoption notes, comparison table, highlighted review copy | [`reviews/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/reviews) |
+| Sub-panel artwork for manual figure assembly | [`handoff/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/handoff) |
+| Build scripts (three PDFs, page-number repair) | [`scripts/build_submission_files.sh`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/scripts/build_submission_files.sh) |
 
-## How to compile
+## What stays here
 
-Overleaf: set **Main document = `sn-article-revised.tex`**, compiler **pdfLaTeX**, and build once so that
-BibTeX runs (Overleaf does this automatically).
+This folder keeps only the **figure-generation scripts** that turn benchmark outputs into the artwork used by the
+paper (`make_panels.py`, `assemble_main_figure.py`, `make_kras_figure5.py`, …). They write into `docs/clivia_8hze/`
+and `figures/` at the repository root; the resulting PDFs are then copied into the paper repository.
 
-Locally:
-
-```
-pdflatex sn-article-revised
-bibtex   sn-article-revised
-pdflatex sn-article-revised
-pdflatex sn-article-revised
-```
-
-The other two masters are self-contained:
-
-```
-pdflatex extended_data      # Extended Data, 10 pages
-pdflatex supplementary      # Supplementary Information, 9 pages
-```
-
-Both need two passes; neither uses BibTeX.
-
-## Notes for editing
-
-- Numbering is manual in places (`Eqs. (9)–(10)`, `Extended Data Table 6`, `Supplementary Table 6`) because the
-  three documents are separate PDFs; if you renumber a table or equation, search for the plain-text reference.
-- Figures are included at their final print size; please do not rescale them, the panel text is set for that width.
-- Page numbers that the class places inside a float caption are repaired by `scripts/fix_page_numbers.py` in the
-  full repository; this does not affect Overleaf compilation of the text itself.
+The Overleaf project is bound to `Nucleic2smol-paper` / `main`.
