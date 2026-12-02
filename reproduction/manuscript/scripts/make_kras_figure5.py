@@ -20,7 +20,7 @@ from scipy.optimize import curve_fit
 from PIL import Image
 RDLogger.DisableLog('rdApp.*')
 
-OUT = 'docs/clivia_8hze/figures'
+OUT = 'case_study/clivia_8hze/figures'
 os.makedirs(OUT, exist_ok=True)
 TEAL = '#14615c'
 

@@ -6,7 +6,7 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem.Scaffolds import MurckoScaffold
 RDLogger.DisableLog('rdApp.*')
 
-rows = list(csv.DictReader(open('docs/clivia_8hze/cold10k_score.csv')))
+rows = list(csv.DictReader(open('case_study/clivia_8hze/data/cold10k_score.csv')))
 for r in rows:
     for k in ('mw', 'logp', 'tpsa', 'rot', 'n_arom', 'pi_atoms', 'pi_planarity', 'sa_score', 'centroid_dist'):
         try:

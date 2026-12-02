@@ -16,7 +16,7 @@ from panel_style import (apply_style, clean, C_DATA, C_KEEP, C_HILITE, C_DYE, C_
                          LW_AXIS, LW_THRESH, LW_REF, LW_FIT, MS_SMALL, MS_BIG)
 RDLogger.DisableLog('rdApp.*')
 apply_style()
-OUT = 'docs/clivia_8hze/figures/panels'
+OUT = 'case_study/clivia_8hze/figures/panels'
 # final print sizes in mm (width, height) — panels are drawn at this exact size so that
 # the 8.5/7 pt type is the real printed size
 SIZES = {
@@ -49,11 +49,11 @@ def save(fig, name):
 
 
 # ================= pocket =================
-mat = list(csv.reader(open('docs/clivia_8hze/pocket_rmsd_matrix.csv')))
+mat = list(csv.reader(open('case_study/clivia_8hze/data/pocket_rmsd_matrix.csv')))
 names = [n.replace('_copy', '') for n in mat[0][1:]]
 M = np.array([[float(x) for x in row[1:]] for row in mat[1:]])
-clusters = {r['pocket']: r for r in csv.DictReader(open('docs/clivia_8hze/pocket_clusters.csv'))}
-ref = list(csv.DictReader(open('docs/clivia_8hze/pocket_vs_reference.csv')))
+clusters = {r['pocket']: r for r in csv.DictReader(open('case_study/clivia_8hze/data/pocket_clusters.csv'))}
+ref = list(csv.DictReader(open('case_study/clivia_8hze/data/pocket_vs_reference.csv')))
 dyes = [clusters[n]['dye'] if n in clusters else '?' for n in names]
 short = [n.split('_')[0].replace('8HZ', '') + n.split('_')[1] for n in names]
 Z = linkage(M[np.triu_indices_from(M, 1)], method='average')
@@ -95,7 +95,7 @@ save(fig, 'panel_pocket_deviation')
 
 # ================= scaffold selection =================
 rows = []
-for r in csv.DictReader(open('docs/clivia_8hze/cold10k_score.csv')):
+for r in csv.DictReader(open('case_study/clivia_8hze/data/cold10k_score.csv')):
     m = Chem.MolFromSmiles(r['smiles'])
     if m is None or int(r['radicals']) or abs(int(r['charge'])) > 1:
         continue
@@ -329,11 +329,11 @@ for ax, (site, d, colour) in zip(axes, SITES):
 save(fig, 'panel_substituents')
 
 # ================= screening =================
-rows_e = list(csv.DictReader(open('docs/clivia_8hze/unified_enum.csv')))
+rows_e = list(csv.DictReader(open('case_study/clivia_8hze/data/unified_enum.csv')))
 for r in rows_e:
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])
     r['rdock_min'] = float(r['rdock_min']) if r['rdock_min'] not in ('', None) else None
-pruned = list(csv.DictReader(open('docs/clivia_8hze/pruned_observed_ranked.csv')))
+pruned = list(csv.DictReader(open('case_study/clivia_8hze/data/pruned_observed_ranked.csv')))
 for r in pruned:
     r['rank'] = int(r['rank']); r['rdock_min'] = float(r['rdock_min'])
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])

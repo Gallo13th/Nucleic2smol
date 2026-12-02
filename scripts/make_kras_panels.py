@@ -9,7 +9,7 @@ import pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Draw
 RDLogger.DisableLog('rdApp.*')
-OUT = 'docs/clivia_8hze/figures'
+OUT = 'case_study/clivia_8hze/figures'
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------- panel d: 5 columns x 7 rows ----------------
@@ -63,7 +63,7 @@ G4_INSET = os.environ.get('KRAS_G4_INSET', '1') == '1'
 if G4_INSET:
     from matplotlib import image as _mpimg
     _ins = ax.inset_axes([0.575, 0.535, 0.425, 0.445])
-    _ins.imshow(_mpimg.imread('docs/clivia_8hze/figures/panels/kras_g4_schematic.png'))
+    _ins.imshow(_mpimg.imread('case_study/clivia_8hze/figures/panels/kras_g4_schematic.png'))
     _ins.set_xticks([]); _ins.set_yticks([])
     for _sp in _ins.spines.values():
         _sp.set_visible(False)

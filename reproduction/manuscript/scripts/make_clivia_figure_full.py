@@ -12,13 +12,13 @@ from rdkit.Chem import Draw
 from scipy import stats
 from scipy.optimize import curve_fit
 RDLogger.DisableLog('rdApp.*')
-OUT = 'docs/clivia_8hze/figures'
+OUT = 'case_study/clivia_8hze/figures'
 TEAL, GREY, ORANGE, PURPLE = '#14615c', '#c9c9c9', '#b5651d', '#8e6cb0'
 
-rows = list(csv.DictReader(open('docs/clivia_8hze/unified_enum.csv')))
+rows = list(csv.DictReader(open('case_study/clivia_8hze/data/unified_enum.csv')))
 for r in rows:
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])
-pruned = list(csv.DictReader(open('docs/clivia_8hze/pruned_observed_ranked.csv')))
+pruned = list(csv.DictReader(open('case_study/clivia_8hze/data/pruned_observed_ranked.csv')))
 for r in pruned:
     r['rank'] = int(r['rank']); r['rdock_min'] = float(r['rdock_min'])
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])
@@ -127,7 +127,7 @@ ax.text(-0.03, 1.07, 'e', transform=ax.transAxes, fontsize=13, fontweight='bold'
 
 # ---- f microscopy ----
 sub = fig.add_axes([0.045, 0.035, 0.62, 0.235]); sub.axis('off')
-sub.imshow(plt.imread('docs/clivia_8hze/figures/imaging_panels.png'))
+sub.imshow(plt.imread('case_study/clivia_8hze/figures/imaging_panels.png'))
 sub.text(-0.02, 1.06, 'f', fontsize=13, fontweight='bold', transform=sub.transAxes)
 
 # ---- g imaging quantification ----

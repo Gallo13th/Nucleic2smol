@@ -7,7 +7,7 @@ from rdkit.Chem.Scaffolds import MurckoScaffold
 RDLogger.DisableLog('rdApp.*')
 
 rows = []
-for r in csv.DictReader(open('docs/clivia_8hze/cold10k_score.csv')):
+for r in csv.DictReader(open('case_study/clivia_8hze/data/cold10k_score.csv')):
     try:
         r.update(mw=float(r['mw']), logp=float(r['logp']), tpsa=float(r['tpsa']), rot=float(r['rot']),
                  sa=float(r['sa_score']), plan=float(r['pi_planarity']))

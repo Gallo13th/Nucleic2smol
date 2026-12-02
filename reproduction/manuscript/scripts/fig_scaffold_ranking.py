@@ -14,7 +14,7 @@ QUIN = 'c1ccc(-c2cc(-c3ccccc3)c3ccccc3n2)cc1'
 JUNK = {'', 'C', 'c1ccccc1', 'C1CCCCC1'}
 
 rows = []
-for r in csv.DictReader(open('docs/clivia_8hze/cold10k_score.csv')):
+for r in csv.DictReader(open('case_study/clivia_8hze/data/cold10k_score.csv')):
     m = Chem.MolFromSmiles(r['smiles'])
     if m is None or int(r['radicals']) or abs(int(r['charge'])) > 1:
         continue
@@ -71,8 +71,8 @@ for i, (s, v) in enumerate(top):
     ax.text(v + 1.4, y[i], s if len(s) < 46 else s[:44] + '…', va='center', fontsize=5.6, color='#333333')
 ax.set_xlim(0, max(vals) * 2.6)
 ax.set_title(f'Most frequently generated scaffolds after the hard filters (n = {len(kept)} molecules)', fontsize=8.5)
-fig.savefig('docs/clivia_8hze/figures/fig_scaffold_ranking.png', dpi=300)
-fig.savefig('docs/clivia_8hze/figures/fig_scaffold_ranking.pdf')
+fig.savefig('case_study/clivia_8hze/figures/fig_scaffold_ranking.png', dpi=300)
+fig.savefig('case_study/clivia_8hze/figures/fig_scaffold_ranking.pdf')
 print('wrote fig_scaffold_ranking.png/.pdf')
 for i, (s, v) in enumerate(top[:6], 1):
     print(f'  #{i} n={v:3d} {s}')

@@ -14,7 +14,7 @@ print('2% sets:', {s: sorted(v) for s, v in sets.items()})
 sets['C2'] |= {'NH2'}          # exception: present in the reference compound Al-2
 print('with Al-2 exception, C2 =', sorted(sets['C2']))
 
-rows = list(csv.DictReader(open('docs/clivia_8hze/unified_enum.csv')))
+rows = list(csv.DictReader(open('case_study/clivia_8hze/data/unified_enum.csv')))
 for r in rows:
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])
     r['rdock_min'] = float(r['rdock_min']) if r.get('rdock_min') not in ('', None) else None
@@ -52,7 +52,7 @@ for r in order[:10]:
     print('  {:3d}. {}|{}|{}  rDock_min {:7.2f}  SA {:.2f}  QED {:.3f}'.format(
         r['rank'], r["C4"], r["C2"], r["Q"], r['rdock_min'], r['sa'], r['qed']))
 fields = ['rank', 'agg', 'key', 'smiles', 'C4', 'C2', 'Q', 'qed', 'sa', 'rdock_min', 'mw', 'logp']
-with open('docs/clivia_8hze/pruned_with_al2_ranked.csv', 'w', newline='') as fh:
+with open('case_study/clivia_8hze/data/pruned_with_al2_ranked.csv', 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=fields, extrasaction='ignore')
     w.writeheader()
     for r in order:

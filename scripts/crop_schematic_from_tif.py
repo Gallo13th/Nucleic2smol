@@ -11,7 +11,7 @@ from PIL import Image
 
 SRC = Path('/Users/letiangao/Library/Containers/com.tencent.xinWeChat/Data/Documents/'
            'xwechat_files/wxid_7ml36s3wvqsr22_c5d9/msg/file/2026-11/Clivia-Competition(1).tif')
-OUT = Path('docs/clivia_8hze/figures/panels/panel_schematic.png')
+OUT = Path('case_study/clivia_8hze/figures/panels/panel_schematic.png')
 
 im = Image.open(SRC).convert('RGB')
 W, H = im.size

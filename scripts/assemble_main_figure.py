@@ -8,8 +8,8 @@ import os
 import subprocess
 from PIL import Image
 
-PANELS = 'docs/clivia_8hze/figures/panels'
-OUT = 'docs/clivia_8hze/figures'
+PANELS = 'case_study/clivia_8hze/figures/panels'
+OUT = 'case_study/clivia_8hze/figures'
 MAXW = 174.0
 ROW_GAP = 11.0
 COL_GAP = 7.0

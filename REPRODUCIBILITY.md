@@ -276,6 +276,19 @@ number in the Fig. 4 caption and Methods: 10,077 cold-start unique → 9,278 fra
 1,588 variants → 216,092 port candidates → 9,812 assemblies → 1,721 unique products → 785 QED/SA pass →
 728 resolved → 293 Tier-1; 34 PubChem-registered, 14 purchasable, candidate CID 74755.
 
+### Clivia aptamer case study (Fig. 4)
+
+```bash
+python case_study/clivia_8hze/prepare_pockets.py --target clivia   # pocket + dummy ligand
+CUDA_VISIBLE_DEVICES=0 python case_study/clivia_8hze/run_generation.py \
+    --target clivia --seed 1 --output_prefix clivia_10k_s1 --total_target 5000
+python case_study/clivia_8hze/select_scaffolds.py                  # 1,080 molecules / 846 scaffolds
+```
+
+`select_scaffolds.py` reads the deposited `case_study/clivia_8hze/data/cold10k_score.csv`, so the selection
+numbers can be checked without a GPU. The Fig. 4 panel scripts live in
+`reproduction/manuscript/scripts/` and read the same `data/` directory.
+
 ### ThT assay data
 
 The authoritative experimental data are the two Origin projects in `data/tht/`. Origin's binary formats

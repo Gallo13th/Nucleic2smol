@@ -44,7 +44,7 @@ ax.set_ylabel('KRAS transcript level\n(fraction of Mock)', fontsize=6.8)
 ax.tick_params(axis='y', labelsize=6)
 ax.spines[['top', 'right']].set_visible(False)
 fig.tight_layout(pad=0.25)
-out = 'docs/clivia_8hze/figures'
+out = 'case_study/clivia_8hze/figures'
 fig.savefig(f'{out}/kras_qpcr_panel_h.pdf')
 fig.savefig(f'{out}/kras_qpcr_panel_h.png', dpi=400)
 print('panel h (linear, normalised) written; values:', np.round(mean, 3))

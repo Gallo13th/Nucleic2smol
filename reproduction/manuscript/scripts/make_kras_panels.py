@@ -9,7 +9,7 @@ import pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Draw
 RDLogger.DisableLog('rdApp.*')
-OUT = 'docs/clivia_8hze/figures'
+OUT = 'case_study/clivia_8hze/figures'
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------- panel d: 5 columns x 7 rows ----------------

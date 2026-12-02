@@ -32,6 +32,6 @@ for ax, (site, d, colour) in zip(axes, SITES):
 fig.text(0.5, 0.005, f'counted over {N_GEN:,} products that retained the intact three-ring system',
          ha='center', fontsize=8, color='#555555')
 fig.tight_layout(rect=(0, 0.03, 1, 1), w_pad=2.0)
-fig.savefig('docs/clivia_8hze/figures/fig_substituent_frequency.png', dpi=300)
-fig.savefig('docs/clivia_8hze/figures/fig_substituent_frequency.pdf')
+fig.savefig('case_study/clivia_8hze/figures/fig_substituent_frequency.png', dpi=300)
+fig.savefig('case_study/clivia_8hze/figures/fig_substituent_frequency.pdf')
 print('wrote fig_substituent_frequency.png/.pdf')

@@ -11,13 +11,13 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import Draw
 from scipy.optimize import curve_fit
 RDLogger.DisableLog('rdApp.*')
-OUT = 'docs/clivia_8hze/figures'
+OUT = 'case_study/clivia_8hze/figures'
 TEAL, GREY, ORANGE = '#14615c', '#c9c9c9', '#b5651d'
 
-rows = list(csv.DictReader(open('docs/clivia_8hze/unified_enum.csv')))
+rows = list(csv.DictReader(open('case_study/clivia_8hze/data/unified_enum.csv')))
 for r in rows:
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])
-pruned = list(csv.DictReader(open('docs/clivia_8hze/pruned_observed_ranked.csv')))
+pruned = list(csv.DictReader(open('case_study/clivia_8hze/data/pruned_observed_ranked.csv')))
 for r in pruned:
     r['rank'] = int(r['rank']); r['rdock_min'] = float(r['rdock_min'])
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])

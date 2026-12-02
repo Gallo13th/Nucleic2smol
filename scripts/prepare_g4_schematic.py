@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 SRC = Path('figures/sources/dna_g4_supplied.webp')
-OUT = Path('docs/clivia_8hze/figures/panels/kras_g4_schematic.png')
+OUT = Path('case_study/clivia_8hze/figures/panels/kras_g4_schematic.png')
 
 im = Image.open(SRC).convert('RGB')
 a = np.asarray(im).copy()

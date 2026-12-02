@@ -36,7 +36,7 @@ ax.set_ylabel('Fluorescence\n(% of Mock)', fontsize=7.0)
 ax.set_ylim(0, 215)
 clean(ax)
 fig.tight_layout(pad=0.3)
-out = 'docs/clivia_8hze/figures'
+out = 'case_study/clivia_8hze/figures'
 fig.savefig(f'{out}/imaging_quantification.pdf')
 fig.savefig(f'{out}/panels/panel_imaging_quantification.pdf')
 fig.savefig(f'{out}/panels/panel_imaging_quantification.png', dpi=300)

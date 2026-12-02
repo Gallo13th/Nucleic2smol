@@ -7,11 +7,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.cluster.hierarchy import linkage, leaves_list
 
-mat = list(csv.reader(open('docs/clivia_8hze/pocket_rmsd_matrix.csv')))
+mat = list(csv.reader(open('case_study/clivia_8hze/data/pocket_rmsd_matrix.csv')))
 names = [n.replace('_copy', '') for n in mat[0][1:]]
 M = np.array([[float(x) for x in row[1:]] for row in mat[1:]])
-clusters = {r['pocket']: r for r in csv.DictReader(open('docs/clivia_8hze/pocket_clusters.csv'))}
-ref = list(csv.DictReader(open('docs/clivia_8hze/pocket_vs_reference.csv')))
+clusters = {r['pocket']: r for r in csv.DictReader(open('case_study/clivia_8hze/data/pocket_clusters.csv'))}
+ref = list(csv.DictReader(open('case_study/clivia_8hze/data/pocket_vs_reference.csv')))
 DYE_COL = {'NI4': '#14615c', 'O2I': '#b5651d', 'NJL': '#8e6cb0', 'O00': '#c0392b'}
 dyes = [clusters[n]['dye'] if n in clusters else '?' for n in names]
 short = [n.split('_')[0].replace('8HZ', '') + n.split('_')[1] for n in names]
@@ -63,8 +63,8 @@ for i, r in enumerate(ref_sorted):
     if v > 1.0:
         ax.text(i, v + 0.25, f'{v:.1f}', ha='center', fontsize=5.8, color='#333333')
 ax.set_title('Deviation from the representative pocket', fontsize=8.5)
-fig.savefig('docs/clivia_8hze/figures/fig_pocket_selection.png', dpi=300)
-fig.savefig('docs/clivia_8hze/figures/fig_pocket_selection.pdf')
+fig.savefig('case_study/clivia_8hze/figures/fig_pocket_selection.png', dpi=300)
+fig.savefig('case_study/clivia_8hze/figures/fig_pocket_selection.pdf')
 print('wrote fig_pocket_selection.png/.pdf')
 print('median pairwise RMSD:', round(float(np.median(M[np.triu_indices_from(M, 1)])), 2))
 print('pockets within 1 A of the representative:', sum(1 for r in ref if float(r['rmsd_to_ref_A']) <= 1.0), '/', len(ref))

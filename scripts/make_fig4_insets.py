@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrow, Polygon
 from PIL import Image
 
-OUT = 'docs/clivia_8hze/figures/panels'
+OUT = 'case_study/clivia_8hze/figures/panels'
 MM = 1 / 25.4
 
 # ---------------------------------------------------------------- structure

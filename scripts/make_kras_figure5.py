@@ -20,7 +20,7 @@ from scipy.optimize import curve_fit
 from PIL import Image
 RDLogger.DisableLog('rdApp.*')
 
-OUT = 'docs/clivia_8hze/figures'
+OUT = 'case_study/clivia_8hze/figures'
 os.makedirs(OUT, exist_ok=True)
 TEAL = '#14615c'
 
@@ -225,7 +225,7 @@ tex = f'''\\documentclass[10pt]{{article}}
 \\end{document}
 '''
 import csv, json
-with open('docs/clivia_8hze/figures/figure5_placements.csv', 'w', newline='') as fh:
+with open('case_study/clivia_8hze/figures/figure5_placements.csv', 'w', newline='') as fh:
     wcsv = csv.DictWriter(fh, fieldnames=['panel', 'letter_x_mm', 'letter_y_from_bottom_mm', 'x_mm', 'y_from_bottom_mm',
                                           'w_mm', 'h_mm', 'source', 'crop_mm_left_right_top_bottom'], extrasaction='ignore')
     wcsv.writeheader()

@@ -53,7 +53,7 @@ ax.spines[['top', 'right']].set_visible(False)
 ax.legend(frameon=False, fontsize=6.2, loc='lower left')
 ax.set_ylim(-0.02, 1.08)
 fig.tight_layout(pad=0.3)
-out = 'docs/clivia_8hze/figures'
+out = 'case_study/clivia_8hze/figures'
 fig.savefig(f'{out}/competition_al1_al2.pdf')
 fig.savefig(f'{out}/competition_al1_al2.png', dpi=400)
 print('wrote competition_al1_al2.png/.pdf')

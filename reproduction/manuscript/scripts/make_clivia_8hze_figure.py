@@ -6,7 +6,7 @@ Panels
   c  property distributions next to the two targets
   d  smina minimisation score of the generated poses, with the blind-docked targets marked
 
-Run from the workspace root after copying the analysis CSVs into docs/clivia_8hze/.
+Run from the workspace root after copying the analysis CSVs into case_study/clivia_8hze/.
 """
 from __future__ import annotations
 

@@ -10,11 +10,11 @@ from rdkit.Chem import Draw
 RDLogger.DisableLog('rdApp.*')
 TEAL, GREY, ORANGE, PURPLE = '#14615c', '#c9c9c9', '#b5651d', '#8e6cb0'
 
-rows = list(csv.DictReader(open('docs/clivia_8hze/unified_enum.csv')))
+rows = list(csv.DictReader(open('case_study/clivia_8hze/data/unified_enum.csv')))
 for r in rows:
     r['qed'] = float(r['qed']); r['sa'] = float(r['sa'])
     r['rdock_min'] = float(r['rdock_min']) if r['rdock_min'] not in ('', None) else None
-pruned = list(csv.DictReader(open('docs/clivia_8hze/pruned_observed_ranked.csv')))
+pruned = list(csv.DictReader(open('case_study/clivia_8hze/data/pruned_observed_ranked.csv')))
 for r in pruned:
     r['rank'] = int(r['rank']); r['rdock_min'] = float(r['rdock_min'])
 SETS = {'C4': {'OH', 'Cl', 'Me', 'OMe', 'F', 'NH2', 'NHMe'},
@@ -76,6 +76,6 @@ _nonwhite = _np.where((_arr < 250).any(axis=2))
 _r0, _r1 = _nonwhite[0].min(), _nonwhite[0].max()
 _c0, _c1 = _nonwhite[1].min(), _nonwhite[1].max()
 sub.imshow(_arr[max(0, _r0 - 5):_r1 + 5, max(0, _c0 - 5):_c1 + 5])
-fig.savefig('docs/clivia_8hze/figures/fig_screening.png', dpi=300)
-fig.savefig('docs/clivia_8hze/figures/fig_screening.pdf')
+fig.savefig('case_study/clivia_8hze/figures/fig_screening.png', dpi=300)
+fig.savefig('case_study/clivia_8hze/figures/fig_screening.pdf')
 print('wrote fig_screening.png/.pdf')
