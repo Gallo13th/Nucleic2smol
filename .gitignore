@@ -12,6 +12,8 @@ __pycache__/
 # ── Large datasets & model weights (re-obtainable, see README) ──────────
 data/
 ckpt/
+# the Clivia case-study selection tables are small and are needed to reproduce Fig. 4
+!case_study/clivia_8hze/data/
 paperdata/
 clean_dataset_onlycrossdock/
 clean_dataset_onlyrna/
