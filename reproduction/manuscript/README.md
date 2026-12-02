@@ -25,3 +25,9 @@ paper (`make_panels.py`, `assemble_main_figure.py`, `make_kras_figure5.py`, …)
 and `figures/` at the repository root; the resulting PDFs are then copied into the paper repository.
 
 The Overleaf project is bound to `Nucleic2smol-paper` / `main`.
+
+## Generated artwork
+
+The manuscript figures are **not** versioned in this repository; they are produced by the figure scripts from the
+benchmark outputs (`make_panels.py`, `assemble_main_figure.py`, `make_kras_figure5.py`, …), written into `figures/`
+and then copied into the paper repository. `figures/` therefore ships empty apart from a placeholder.
