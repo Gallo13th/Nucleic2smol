@@ -973,8 +973,9 @@ class PretrainLigandDataLoader(DataLoader):
 
 
 if __name__ == "__main__":
-    # Example usage
-    raw_dataset = MolPocketPointCloud(lmdb_path="/root/autodl-tmp/merged/")
+    # Example usage (pass an LMDB path on the command line)
+    import sys
+    raw_dataset = MolPocketPointCloud(lmdb_path=sys.argv[1] if len(sys.argv) > 1 else "data/pretraining_lmdb")
     # print(raw_dataset[0])
     dataset = GeomMolPointCloudPretrain(raw_dataset)
     print(dataset[0])

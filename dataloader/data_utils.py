@@ -95,10 +95,10 @@ def ed_pdb_read(ed_pdb_path):
     return elements, positions
 
 if __name__ == '__main__':
+    import argparse
+    ap = argparse.ArgumentParser(description="convert a chunk of ED pickles into per-molecule pdb files")
+    ap.add_argument("chunk", help="path to ed_mol_chunk*.pkl")
+    ap.add_argument("outdir", help="output directory for the converted pdb files")
+    args = ap.parse_args()
     file_list = []
-    for i in range(99,100):
-        p = f'/home/jiahao_chen/code/Lingo3DMol-main/datasets/pretrain_10w_ed/ed_mol_chunk{i}.pkl'
-        convert_to_file(p, "/home/jiahao_chen/code/Lingo3DMol-main/datasets/valset", max_rows=-1, file_list=file_list)
-    # with open('/data00/jiahao/Lingo3DMol-main/datasets/smiles_id.txt', 'w') as f:
-    #     f.writelines(file_list)
-    # ed_pdb_read("/data00/jiahao/Lingo3DMol-main/datasets/read_pickle_output/Cc1cc(C)c(NS(C)(=O)=O)c(C)c1NC(=O)C1Cc2ccccc2CN1C(=O)C(C)(C)C_res1.5.pdb")
+    convert_to_file(args.chunk, args.outdir, max_rows=-1, file_list=file_list)

@@ -114,7 +114,7 @@ def method_reference_panel() -> None:
     df = pd.read_csv(COMBINED, low_memory=False)
     df = df[df['mode'].isin(mode_map)].copy()
     df['method'] = df['mode'].map(mode_map)
-    extra = pd.read_csv('/home/data/users/gaoletian/sbdd_baselines/radar_export/'
+    extra = pd.read_csv('sbdd_baselines/radar_export/'
                         'new_baselines_molecules.csv', low_memory=False)
     extra = extra[(extra['bench'] == 'smrtbench') & extra['mode'].isin(mode_map)]
     extra = extra.assign(method=extra['mode'].map(mode_map))

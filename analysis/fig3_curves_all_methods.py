@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'reproduction' / 'figures' / 'fig3_recovery_curves_by_def.csv'
 COMBINED = ROOT / 'data/benchmark/output/smrtbench_combined_results.csv'
 ACTIVES = ROOT / 'audit/tables/reference_active_overlap.csv'
-NEWB = Path('/home/data/users/gaoletian/sbdd_baselines/radar_export/new_baselines_molecules.csv')
+NEWB = Path('sbdd_baselines/radar_export/new_baselines_molecules.csv')
 TAUS = np.array([0.20, 0.25, 0.30, 0.35, 0.40, 0.50])
 MODES = {'RNA2smol (Only General Feat)': 'Nucleic2smol', 'ED2Mol': 'ED2Mol',
          'MolCRAFT': 'MolCRAFT', 'Pocket2Mol': 'Pocket2Mol'}

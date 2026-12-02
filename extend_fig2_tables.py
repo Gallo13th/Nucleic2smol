@@ -30,8 +30,8 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem.Scaffolds import MurckoScaffold
 
 RDLogger.DisableLog('rdApp.*')
-ROOT = Path('/home/data/users/gaoletian/rna2smol')
-SB = Path('/home/data/users/gaoletian/sbdd_baselines')
+ROOT = Path('.')
+SB = Path('sbdd_baselines')
 DATA = ROOT / 'data' / 'benchmark'
 TABLES = DATA / 'output' / 'tables'
 MOL = SB / 'radar_export' / 'new_baselines_molecules.csv'

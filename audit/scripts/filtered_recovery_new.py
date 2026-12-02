@@ -20,8 +20,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path('/home/data/users/gaoletian/rna2smol')
-SB = Path('/home/data/users/gaoletian/sbdd_baselines')
+ROOT = Path('.')
+SB = Path('sbdd_baselines')
 AUDIT = ROOT / 'audit' / 'tables'
 
 # benchmark label in each source -> the label used in the audit tables

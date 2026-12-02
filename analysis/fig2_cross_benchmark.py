@@ -59,7 +59,7 @@ LEGEND_METHODS = [
 ] + NEW_METHODS
 
 # Molecule-level rows for the new baselines, in the same schema as the benchmark tables.
-NEW_BASELINES_MOL = (Path("/home/data/users/gaoletian/sbdd_baselines/radar_export")
+NEW_BASELINES_MOL = (Path("sbdd_baselines/radar_export")
                      / "new_baselines_molecules.csv")
 PROFILE_METRICS = [
     ("affinity", "Dock."),

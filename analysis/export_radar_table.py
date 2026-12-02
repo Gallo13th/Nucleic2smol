@@ -75,7 +75,7 @@ COLS = ['mode', 'pdb_id', 'SMILES', 'affinity', 'rmsd', 'qed', 'sa_score',
 # pipeline (sbdd_baselines) and exported into the same schema. They are read from their own
 # file rather than written into the benchmark CSVs, so the published tables stay reproducible
 # from their original inputs and the new rows are visibly additive.
-NEW_BASELINES = Path('/home/data/users/gaoletian/sbdd_baselines/radar_export/'
+NEW_BASELINES = Path('sbdd_baselines/radar_export/'
                      'new_baselines_molecules.csv')
 
 
