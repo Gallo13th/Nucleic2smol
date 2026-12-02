@@ -30,6 +30,7 @@ Nucleic2smol/
 ├── case_study/kras_g4/      # KRAS promoter G-quadruplex (BER102) case study
 ├── case_study/clivia_8hze/  # Clivia aptamer (8HZE) case study: generation and scaffold selection
 ├── scripts/                 # figure assembly and batch generation
+├── docs/prompt_fluorogenic_design.md   # self-contained recipe for using the model to design fluorogenic ligands
 ├── reproduction/            # reproduction package: config, manifests, validators, results
 ├── audit/                   # leakage/recovery audit tables with their producers
 ├── pocket_split.csv         # protein pocket split (CrossDocked)
