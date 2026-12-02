@@ -51,6 +51,7 @@ set -euo pipefail
 # 使用当前目录（无需 cd，应在项目根目录执行本脚本）
 
 # 激活环境（使用本机实际环境路径）
+PROJ_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$PROJ_DIR/setup_env.sh" 2>/dev/null || eval "$(conda shell.bash hook)" && conda activate rna2smol
 
 # =============================================================================
@@ -91,7 +92,7 @@ accelerate launch \
     --multi_gpu \
     --num_processes 4 \
     --mixed_precision bf16 \
-    finetune_full.py \
+    "$PROJ_DIR/training/finetune_full.py" \
     --epochs 50 \
     --batch_size 20 \
     --lr 1e-4 \

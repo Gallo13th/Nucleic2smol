@@ -6,7 +6,7 @@ trained for it: nothing tells it which atoms are fixed, and it never sees the sa
 regime (a subset exact, the rest generated). This script fine-tunes the model with
 
   * a per-atom fixed indicator fed through `ligand_atom_emb` (patch in
-    `train_scripts/patch_model_for_inpaint.py`);
+    `model/bfn4edmol.py` (the inpainting patch is applied there));
   * random *contiguous* fixed fragments (20-80% of each ligand, BFS over its bond graph),
     which is the pattern the seed-inpainting sampler actually uses;
   * the standard BFN loss, so the fixed atoms are reproduced exactly and the free atoms

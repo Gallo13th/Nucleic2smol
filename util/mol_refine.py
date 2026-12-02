@@ -596,7 +596,7 @@ def Minimize(input_sdf, pdb, workdir):
 # ==========================================
 
 class MoleculeRefiner:
-    def __init__(self, index_path="fragment_library/index.pkl", top_n_skeletons=None):
+    def __init__(self, index_path=None, top_n_skeletons=None):
         print("Loading fragment index...")
         if index_path.endswith('.gz'):
             with gzip.open(index_path, 'rb') as f:
@@ -899,29 +899,3 @@ class MoleculeRefiner:
 # ==========================================
 # 主程序示例
 # ==========================================
-
-if __name__ == "__main__":
-    INDEX_PATH = "/root/autodl-fs/DiffEDMol-unitrans/fragment_library/index_pdb.pkl.gz"
-    INPUT_SDF = "/root/autodl-fs/DiffEDMol-unitrans/9c6k_D_TPP.sdf"
-    OUTPUT_SDF = "rebuilt_refined_newindex.sdf"
-
-    if not os.path.exists(INDEX_PATH):
-        print(f"Index file not found: {INDEX_PATH}")
-        exit()
-
-    # refiner = MoleculeRefiner(INDEX_PATH,10000)
-    refiner = MoleculeRefiner(INDEX_PATH)
-    suppl = Chem.SDMolSupplier(INPUT_SDF)
-    writer = Chem.SDWriter(OUTPUT_SDF)
-
-    for i, mol in enumerate(suppl):
-        if mol is None:
-            continue
-        print(f"\nProcessing molecule {i+1}...")
-        refined = refiner.process_molecule(mol)
-        if refined:
-            writer.write(refined)
-            break
-
-    writer.close()
-    print(f"\nAll done. Refined molecules saved to: {OUTPUT_SDF}")

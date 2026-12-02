@@ -14,8 +14,6 @@ the benchmark data and the paper can be versioned independently:
 | Supplementary Information | [`supplementary.tex`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/supplementary.tex) — compiled: [`supplementary.pdf`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/supplementary.pdf) |
 | Figures 1–5 | [`figures/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/figures) |
 | Cover letter, Editorial Policy Checklist, Reporting Summary, Source Data | [`submission/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/submission) |
-| Adoption notes, comparison table, highlighted review copy | [`reviews/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/reviews) |
-| Sub-panel artwork for manual figure assembly | [`handoff/`](https://github.com/Gallo13th/Nucleic2smol-paper/tree/main/handoff) |
 | Build scripts (three PDFs, page-number repair) | [`scripts/build_submission_files.sh`](https://github.com/Gallo13th/Nucleic2smol-paper/blob/main/scripts/build_submission_files.sh) |
 
 ## What stays here

@@ -528,12 +528,6 @@ def merge_fragments_via_cliques(
     
     return new_seed_paths
 
-# ── SPEC 02: lazy cached fluorophore-guidance singleton ──────────────────────
-_FLUOR_GUIDANCE = None
-_FLUOR_GUIDANCE_LIB = 'fragment_library/targeted_fluorophore_focused.pkl'
-_FLUOR_GUIDANCE_MODULE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                      'casestudy', '8hzk', 'fluor_guidance.py')
-
 def generate(task, output_prefix, seed_used=False, total_target=10000,
              batch_size=100, iter_cap=150):
 

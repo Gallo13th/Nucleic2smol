@@ -1,9 +1,11 @@
-# Repositories
+# Repositories and branches
 
 | Repository | Contents |
 |---|---|
-| **`Gallo13th/Nucleic2smol-paper`** (branch `main`) | **the manuscript** — LaTeX sources, figures, submission documents, built PDFs, review material. The Overleaf project is bound to this repository; there is no manuscript material in `NA2smol` any more. |
-| `Gallo13th/NA2smol` (`main`, `paper-release`) | model code, benchmark data, reproduction package, figure-generation scripts. |
-| `manuscript` branch of `NA2smol` | legacy mirror from before the split; no longer used. |
+| **`Gallo13th/Nucleic2smol-paper`** (branch `main`) | **the manuscript** — LaTeX sources, figures, submission documents, built PDFs. The Overleaf project is bound to this repository. |
+| **`Gallo13th/Nucleic2smol`** (`main`, `paper-release`) | model code, benchmark data, reproduction package, figure-generation scripts (this repository). |
 
-The GitHub repository name `NA2smol` is what the Data and Code availability statements cite; do not rename it.
+Both branches of this repository are kept in step: `main` and `paper-release` point at the same commit. The legacy
+`manuscript` branch, which mirrored the paper before the split, has been deleted.
+
+The repository name `Nucleic2smol` is what the Data and Code availability statements cite.

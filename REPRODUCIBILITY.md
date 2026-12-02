@@ -268,8 +268,8 @@ python case_study/kras_g4/run_generation_ber102.py       # 4 streams x 2,500 -> 
 python case_study/kras_g4/denovo2/run_chain_ber102.py    # fragment chain -> Tier-1
 ```
 
-Requires rDock 2013.1 (`RBT_ROOT`) and the RNAsmol ensemble weights under
-`case_study/fmn/RNAsmol/saved_model/` (not tracked; see `case_study/fmn/RNAsmol/README.md`).
+Requires rDock 2013.1 (`RBT_ROOT`) and the RNAsmol ensemble weights, which are obtained from the RNAsmol
+release and are not tracked in this repository.
 
 **Independently verified.** `case_study/kras_g4/denovo2/paper_funnel.json` reproduces every funnel
 number in the Fig. 4 caption and Methods: 10,077 cold-start unique → 9,278 fragments → 717 pooled →

@@ -12,11 +12,9 @@ from rdkit import Geometry
 from openbabel import openbabel as ob
 from scipy.spatial.distance import pdist
 from scipy.spatial.distance import squareform
-from util.mol_refine import MoleculeRefiner
 import os
 import sys
 import random
-FRAGLIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fragment_library_final.pkl')
 
 MAP_ATOM_TYPE_AROMATIC_PDB_TO_INDEX = {
     (1, False): 0,   # 998
