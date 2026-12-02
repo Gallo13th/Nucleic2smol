@@ -63,3 +63,9 @@ nohup.out
 # exceptions: staged-route evidence for the T2 de-novo reproduction chain
 !casestudy/kras_g4/ber102_gen2k/valid_mols.sdf
 !casestudy/kras_g4/t2_denovo/gen_runX1/valid_mols.sdf
+
+# ── Clivia case study: generated outputs (the inputs in data/ are tracked) ──
+case_study/clivia_8hze/figures/*.pdf
+case_study/clivia_8hze/figures/*.png
+!case_study/clivia_8hze/figures/imaging_panels.png
+case_study/clivia_8hze/data/selected_scaffolds.csv
