@@ -120,14 +120,20 @@ DUDE_PDBIDS = [os.path.basename(c)[-8:-4].lower()
                for c in glob.glob('DUDE_complex/cocrystal_ligands/dude_nh_*.sdf')]
 ROBIN_PDBIDS = ['3fu2','8g4w','8g7e','8g8z','2qwy','9c9k','5btp','6od9','6wzs']
 
-SMRTBENCH_DF = pd.read_csv('pocket_grouping_strict_no_smrt.csv', index_col=False)
 CROSSDOCK_DF = pd.read_csv('pocket_split.csv', index_col=False)
 CROSSDOCK_DF['pocket_name'] = CROSSDOCK_DF['pocket'].apply(lambda x: os.path.basename(x[:-4]))
 print(CROSSDOCK_DF)
 CROSSDOCK_SPLIT_DICT = {x['pocket_name']: x['split'] for _, x in CROSSDOCK_DF.iterrows()}
 
-SMRTBENCH_PDBIDS = SMRTBENCH_DF['pdb_id'][:489].tolist()
-SMRTBENCH_PDBIDS = [pdbid.lower() for pdbid in SMRTBENCH_PDBIDS]
+# The 27 evaluable SMRTNet benchmark targets.  These are evaluation targets and must not appear in
+# the fine-tuning data; the list is the same one used by the evaluation table.  Do not derive it
+# from a slice of the pocket-grouping table: that slice is the training-side structures.
+SMRTBENCH_PDBIDS = [
+    '8d5o', '3f2q', '8d5l', '1yit', '8d2b', '6wzs', '2o3x', '6e1v',
+    '2lwk', '6wzr', '5c45', '3irw', '6e1s', '2ogo', '8d2a', '8d28',
+    '2g9c', '6e1u', '2ku0', '1yrj', '2ogn', '3bnq', '5xi1', '3f4g',
+    '2ktz', '2kxm', '6dn2',
+]
 
 TEST_PDBIDS = DUDE_PDBIDS + ROBIN_PDBIDS + SMRTBENCH_PDBIDS
 
