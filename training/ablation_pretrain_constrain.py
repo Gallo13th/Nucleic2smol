@@ -355,7 +355,13 @@ def main():
     LMDB_PATH_CROSSDOCKED = "./data/crossdock/crossdocked_diffedmol_total"
     INDICES_PATH_CROSSDOCKED = "./clean_dataset_onlycrossdock/Onlycrossdock_rebuilt_20260617_143815.pkl"
     LMDB_PATH_RNA = "./data/rnaligand"
-    INDICES_PATH_RNA = "./clean_dataset_onlyrna/OnlyRNA.pkl"
+    # benchmark targets must be excluded from fine-tuning: use the filtered split
+    INDICES_PATH_RNA = "./clean_dataset_onlyrna/OnlyRNA_benchmark_filtered.pkl"
+    if not os.path.exists(INDICES_PATH_RNA):
+        raise SystemExit(
+            "RNA indices with the benchmark targets excluded are missing. "
+            "Run training/prepare_rna_indices.py first; do not train on the unfiltered split."
+        )
     LMDB_PATH_EXPDB = "./data/expdb"
     INDICES_PATH_EXPDB = "./clean_exped_dataset"
 
