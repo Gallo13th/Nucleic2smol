@@ -53,20 +53,24 @@ def dude_pdbids(root):
     return [os.path.basename(c)[-8:-4].lower() for c in glob.glob(pattern)]
 
 
-def smrtbench_pdbids(root):
-    """Structures held out as test pockets in the pocket-grouping table (its first 489 rows)."""
+def grouping_table_pdbids(root):
+    """Structures of the pocket-grouping table (its first 489 rows are the training structures).
+
+    Kept for reference only: those rows are the structures the fine-tuning set is drawn from, so
+    they are NOT an exclusion list.  The benchmark targets are excluded through the explicit
+    `RNA_BENCHMARK_PDBIDS` list above.
+    """
     path = os.path.join(root, "pocket_grouping_strict_no_smrt.csv")
     if not os.path.exists(path):
         return []
     with open(path, newline="") as fh:
         rows = list(csv.DictReader(fh))
-    return sorted({r["pdb_id"].lower() for r in rows[:489]})
+    return sorted({r["pdb_id"].lower() for r in rows})
 
 
 def test_pdbids(root):
-    """Excluded structures, upper-cased so that they compare with the LMDB `file` field."""
-    ids = set(RNA_BENCHMARK_PDBIDS) | set(ROBIN_PDBIDS) | set(smrtbench_pdbids(root))
-    ids |= set(dude_pdbids(root))
+    """Benchmark targets excluded from fine-tuning, upper-cased to match the LMDB `file` field."""
+    ids = set(RNA_BENCHMARK_PDBIDS) | set(ROBIN_PDBIDS) | set(dude_pdbids(root))
     return {i.upper() for i in ids}
 
 
@@ -110,8 +114,8 @@ def main(argv=None):
 
     excluded = test_pdbids(root)
     print(f"exclusion list: {len(excluded)} structures "
-          f"({len(RNA_BENCHMARK_PDBIDS)} benchmark, {len(ROBIN_PDBIDS)} ROBIN, "
-          f"{len(smrtbench_pdbids(root))} grouping-table, {len(dude_pdbids(root))} DUD-E)")
+          f"({len(RNA_BENCHMARK_PDBIDS)} benchmark systems, {len(ROBIN_PDBIDS)} ROBIN, "
+          f"{len(dude_pdbids(root))} DUD-E)")
 
     files = read_lmdb_files(lmdb_path)
     if not files:
