@@ -64,9 +64,10 @@ def smrtbench_pdbids(root):
 
 
 def test_pdbids(root):
+    """Excluded structures, upper-cased so that they compare with the LMDB `file` field."""
     ids = set(RNA_BENCHMARK_PDBIDS) | set(ROBIN_PDBIDS) | set(smrtbench_pdbids(root))
     ids |= set(dude_pdbids(root))
-    return ids
+    return {i.upper() for i in ids}
 
 
 # ---------------------------------------------------------------------------
