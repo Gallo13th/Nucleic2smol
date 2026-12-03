@@ -12,6 +12,7 @@ Every training entry point. Launchers live in `launchers/`.
 | `exped_train.py` | experimental-structures-only training variant |
 | `prepare_filter_expdb.py` | removes PDB entries whose pockets resemble DUD-E test pockets |
 | `prepare_crossdock_indices.py` | rebuilds CrossDocked index files |
+| `prepare_rna_indices.py` | rebuilds the RNA fine-tuning split with the benchmark targets excluded |
 
 ## Configurations
 
@@ -34,3 +35,13 @@ selection.
 `baseline_scratch.py` calls `baseline_loss_one_step`, which is **not defined** in the released
 `model/bfn4edmol.py`. Baseline retraining is therefore not reproducible as shipped; the baseline's
 reported metrics are reproducible from its frozen outputs. This is a documented blocker, not a silent gap.
+
+## RNA split
+
+The RNA fine-tuning split is written by `prepare_rna_indices.py`. It drops every record whose structure
+is an evaluation target: the 51 SMRTNet benchmark systems (including 8D5L, which lies outside the
+training rows of the pocket-grouping table), the ROBIN targets and the DUD-E targets. The script fails
+if an excluded structure survives, so the split cannot silently regress.
+
+The four fine-tuning scripts require `clean_dataset_onlyrna/OnlyRNA_benchmark_filtered.pkl` and stop
+with an explicit message when it is missing; the unfiltered `OnlyRNA.pkl` must not be trained on.
