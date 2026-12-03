@@ -31,16 +31,15 @@ import lmdb
 # Exclusion lists
 # ---------------------------------------------------------------------------
 
-# SMRTNet benchmark systems (data/benchmark/RNALigBench/activesmi).  These are evaluation
-# targets and are excluded from fine-tuning explicitly, including the systems that fall
-# outside the first 489 rows of the pocket-grouping table (for example 8D5L).
+# The 27 evaluable SMRTNet benchmark targets.  They are excluded from fine-tuning explicitly,
+# including the ones that fall outside the first 489 rows of the pocket-grouping table (for
+# example 8D5L).
 RNA_BENCHMARK_PDBIDS = [
-    "1f1t", "1q8n", "1yhq", "1yi2", "1yij", "1yit", "1yjn", "1yrj", "2g9c", "2juk",
-    "2ktz", "2ku0", "2kxm", "2lwk", "2o3v", "2o3x", "2o3y", "2ogm", "2ogn", "2ogo",
-    "3bnq", "3bns", "3ds7", "3f2q", "3f2w", "3f2x", "3f2y", "3f4g", "3f4h", "3irw",
-    "3k0j", "3wru", "4fe5", "5c45", "5kx9", "5xi1", "6dn1", "6dn2", "6dn3", "6e1s",
-    "6e1t", "6e1u", "6e1v", "6e1w", "6wzr", "6wzs", "8d28", "8d2a", "8d2b", "8d5l",
-    "8d5o",
+    # the 27 evaluable SMRTNet benchmark targets (same list as the evaluation table)
+    "8d5o", "3f2q", "8d5l", "1yit", "8d2b", "6wzs", "2o3x", "6e1v",
+    "2lwk", "6wzr", "5c45", "3irw", "6e1s", "2ogo", "8d2a", "8d28",
+    "2g9c", "6e1u", "2ku0", "1yrj", "2ogn", "3bnq", "5xi1", "3f4g",
+    "2ktz", "2kxm", "6dn2",
 ]
 
 # Protein-side evaluation sets, kept for parity with TEST_PDBIDS in the training scripts.
