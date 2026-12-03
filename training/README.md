@@ -39,9 +39,11 @@ reported metrics are reproducible from its frozen outputs. This is a documented 
 ## RNA split
 
 The RNA fine-tuning split is written by `prepare_rna_indices.py`. It drops every record whose structure
-is an evaluation target: the 51 SMRTNet benchmark systems (including 8D5L, which lies outside the
-training rows of the pocket-grouping table), the ROBIN targets and the DUD-E targets. The script fails
-if an excluded structure survives, so the split cannot silently regress.
+is an evaluation target: the 27 evaluable SMRTNet benchmark targets (including 8D5L, which lies outside
+the training rows of the pocket-grouping table), the ROBIN targets and the DUD-E targets. The script
+fails if an excluded structure survives, so the split cannot silently regress. Rebuilding the split on
+the restored data drops 20 records (3 training, 17 validation) and leaves 353 training and 365
+validation records.
 
 The four fine-tuning scripts require `clean_dataset_onlyrna/OnlyRNA_benchmark_filtered.pkl` and stop
 with an explicit message when it is missing; the unfiltered `OnlyRNA.pkl` must not be trained on.
