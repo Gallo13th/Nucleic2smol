@@ -184,7 +184,7 @@ def load_or_create_expdb_dataset(lmdb_path, output_dir, val_size=5000, seed=42):
 
     raw_dataset = MolPocketPointCloud(lmdb_path=lmdb_path)
     dataset = GeomMolOnlyPocket(raw_dataset, mode='general',
-                                pocket_radius=8, is_train=True, is_rna=False)
+                                pocket_radius=12, is_train=True, is_rna=False)
 
     train_set = Subset(dataset, list(indices_data['train']))
     val_set = Subset(dataset, indices_data['val'])
@@ -359,7 +359,7 @@ def main():
     # 5. 加载数据集
     # CrossDock（对接数据，作为蛋白多样性补充）
     train_crossdock, _ = load_clean_dataset(
-        LMDB_PATH_CROSSDOCKED, INDICES_PATH_CROSSDOCKED, pocket_radius=8, is_rna=False
+        LMDB_PATH_CROSSDOCKED, INDICES_PATH_CROSSDOCKED, pocket_radius=12, is_rna=False
     )
     # ExpDB（真实晶体结构蛋白数据，质量更高）
     train_expdb, val_expdb = load_or_create_expdb_dataset(
@@ -382,7 +382,7 @@ def main():
 
     # RNA 数据集
     train_set, val_set = load_clean_dataset(
-        LMDB_PATH_RNA, INDICES_PATH_RNA, pocket_radius=8, is_rna=True
+        LMDB_PATH_RNA, INDICES_PATH_RNA, pocket_radius=12, is_rna=True
     )
 
     # 6. 构建模型

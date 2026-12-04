@@ -576,6 +576,7 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
     # ── 1: rank across definitions
     a = ax.figure.add_subplot(sub_gs[0, 0])
     d = pd.read_csv(FIGDATA / "fig3_method_reference_panel.csv")
+    d["method"] = d["method"].replace({"NA2smol": "Nucleic2smol", "RNA2smol": "Nucleic2smol"})
     R = np.full((len(METHODS_PANEL), len(PANEL_DEFS)), np.nan)
     for i, m in enumerate(METHODS_PANEL):
         for j, name in enumerate(PANEL_DEFS):
@@ -617,6 +618,7 @@ def plot_recovery_sensitivity(ax, panel_lbl=None):
 
     # ── 2: Nucleic2smol curves on the three definitions
     c = pd.read_csv(FIGDATA / "fig3_recovery_curves_by_def.csv")
+    c["method"] = c["method"].replace({"NA2smol": "Nucleic2smol", "RNA2smol": "Nucleic2smol"})
 
     def draw_curves(target, defs, title, with_legend=False):
         for name, (ls, label) in CURVE_DEFS.items():

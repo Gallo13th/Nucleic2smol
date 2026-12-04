@@ -1594,7 +1594,8 @@ class BFN4SBDDScoreModel(BFNBase):
                     
         # e = torch.nn.functional.softmax(final_e, dim=-1)
         if return_logits:
-            return coord_pred, p0_h, final_ligand_v, k_hat, final_e, final_ei
+            # final_ligand_h is appended for the molecule-level contrastive objective
+            return coord_pred, p0_h, final_ligand_v, k_hat, final_e, final_ei, final_ligand_h
         return coord_pred, p0_h, k_hat, final_e, final_ei
     
     def loss_one_step(
@@ -1614,6 +1615,9 @@ class BFN4SBDDScoreModel(BFNBase):
         pos_mask=None,
         type_mask=None,
         # batch_ligand_ei=None
+        use_contrastive=False,
+        contrast_temp=0.1,
+        t_aug_scale=0.1,
     ):
         K = self.num_classes
 
@@ -1639,7 +1643,7 @@ class BFN4SBDDScoreModel(BFNBase):
         # 2. Compute output distribution parameters for p_O (x' | θ; t) (x_hat or k^(d) logits)
         # continuous x ~ δ(x − x_hat(θ, t))
         # discrete k^(d) ~ softmax(Ψ^(d)(θ, t))_k
-        coord_pred, p0_h, k_hat, e, ei = self.interdependency_modeling(
+        coord_pred, p0_h, _logits, k_hat, e, ei, h_first = self.interdependency_modeling(
             time=t,
             pocket_pos=pocket_pos,
             pocket_v=pocket_v,
@@ -1653,7 +1657,8 @@ class BFN4SBDDScoreModel(BFNBase):
             gamma_coord=gamma_coord,
             pos_mask=pos_mask,
             type_mask=type_mask,
-        )  # [N, 3], [N, K], [?]
+            return_logits=True,
+        )  # [N, 3], [N, K], [?], hidden [N, H]
         # print('ei:', ei.shape)
         # print('gt_ei', ligand_ei.shape)
 
@@ -1749,7 +1754,77 @@ class BFN4SBDDScoreModel(BFNBase):
 
         discretized_loss = torch.zeros_like(closs)
 
-        return closs, dloss, eloss, discretized_loss
+        # Time-step contrastive term: the same ligand is encoded at two perturbed flow
+        # times (t and t + 0.1 * eps), the two views are pooled per molecule and a
+        # symmetric InfoNCE takes the two views of one molecule as the positive pair.
+        if use_contrastive and batch_ligand is not None:
+            t2 = torch.clamp(t + t_aug_scale * torch.randn_like(t), min=self.t_min, max=1.0)
+            mu2, gamma2 = self.continuous_var_bayesian_update(
+                t2, sigma1=self.sigma1_coord, x=ligand_pos
+            )
+            theta2 = self.discrete_var_bayesian_update(
+                t2, beta1=self.beta1, x=ligand_v, K=K
+            )
+            if pos_mask is not None:
+                mu2 = torch.where(pos_mask.unsqueeze(-1), ligand_pos, mu2)
+            if type_mask is not None:
+                theta2 = torch.where(type_mask.unsqueeze(-1), ligand_v, theta2)
+            out2 = self.interdependency_modeling(
+                time=t2,
+                pocket_pos=pocket_pos,
+                pocket_v=pocket_v,
+                batch_pocket=batch_pocket,
+                ed_pos=ed_pos,
+                ed_v=ed_v,
+                batch_ed=batch_ed,
+                theta_h_t=theta2,
+                mu_pos_t=mu2,
+                batch_ligand=batch_ligand,
+                gamma_coord=gamma2,
+                pos_mask=pos_mask,
+                type_mask=type_mask,
+                return_logits=True,
+            )
+            h_second = out2[-1]
+            z1 = self._pool_molecules(h_first, batch_ligand)
+            z2 = self._pool_molecules(h_second, batch_ligand)
+            z1 = F.normalize(self.projection_head(z1), p=2, dim=-1)
+            z2 = F.normalize(self.projection_head(z2), p=2, dim=-1)
+            sim = (z1 @ z2.t()) / contrast_temp
+            labels = torch.arange(sim.size(0), device=sim.device)
+            contrastive_loss = 0.5 * (
+                F.cross_entropy(sim, labels) + F.cross_entropy(sim.t(), labels)
+            )
+        else:
+            contrastive_loss = torch.zeros((), device=closs.device)
+
+        return closs, dloss, eloss, discretized_loss, contrastive_loss
+    def _pool_molecules(self, h, batch_ligand):
+        """Attention-pool atom representations into one vector per molecule.
+
+        The pooling scores come from the shared ``global_pool_att`` head; the softmax is
+        taken over the atoms of a molecule, so the result is invariant to batch composition.
+        """
+        scores = self.global_pool_att(h).squeeze(-1)          # [N]
+        n_mol = int(batch_ligand.max().item()) + 1
+        pooled = h.new_zeros(n_mol, h.size(1))
+        for b in range(n_mol):
+            m = batch_ligand == b
+            if m.any():
+                w = torch.softmax(scores[m], dim=0)
+                pooled[b] = (w.unsqueeze(-1) * h[m]).sum(dim=0)
+        return pooled
+
+    @staticmethod
+    def _segment_mean(values, batch_index):
+        """Mean of a per-atom tensor over the atoms of each molecule -> [n_mol]."""
+        n_mol = int(batch_index.max().item()) + 1
+        out = values.new_zeros(n_mol)
+        counts = values.new_zeros(n_mol)
+        out.index_add_(0, batch_index, values)
+        counts.index_add_(0, batch_index, torch.ones_like(values))
+        return out / counts.clamp(min=1.0)
+
     def constrain_loss_one_step(
         self,
         rep_model,
@@ -1766,7 +1841,8 @@ class BFN4SBDDScoreModel(BFNBase):
         pkt_model=None,
         pocket_res=None,
         pocket_ele=None,
-        onlygeneral=False
+        onlygeneral=False,
+        use_contrastive=False,
     ):
         K = self.num_classes
         device = ligand_v.device
@@ -1786,7 +1862,7 @@ class BFN4SBDDScoreModel(BFNBase):
         # --- 2. Forward passes (teacher models in no_grad) ---
         with torch.no_grad():
             # ED-conditioned teacher
-            coord_pred_ed, p0_h_ed, logits_ed, *_ = rep_model.interdependency_modeling(
+            coord_pred_ed, p0_h_ed, logits_ed, _, _, _, h_ed = rep_model.interdependency_modeling(
                 time=t,
                 pocket_pos=torch.empty((0, 3), device=device),
                 pocket_v=torch.empty((0, 11), device=device),
@@ -1828,7 +1904,7 @@ class BFN4SBDDScoreModel(BFNBase):
                 coord_pred_pkt = p0_h_pkt = logits_pkt = None
     
         # Student forward (current model, Pocket-conditioned)
-        coord_pred, p0_h, logits_self, *_ = self.interdependency_modeling(
+        coord_pred, p0_h, logits_self, _, _, _, h_self = self.interdependency_modeling(
             time=t,
             pocket_pos=pocket_pos,
             pocket_v=pocket_v,
@@ -1847,16 +1923,19 @@ class BFN4SBDDScoreModel(BFNBase):
             onlygeneral=onlygeneral
         )
     
-        # --- 3. Alignment losses: ED → Student ---
-        coord_align_loss = torch.mean(torch.sum((coord_pred_ed - coord_pred) ** 2, dim=-1))
-        
+        # --- 3. Alignment losses: ED → Student (per-molecule means over the ligand atoms) ---
+        if batch_ligand is None:
+            batch_ligand = torch.zeros(coord_pred.shape[0], dtype=torch.long, device=device)
+        _coord_sq = torch.sum((coord_pred_ed - coord_pred) ** 2, dim=-1)      # [N_atoms]
+        coord_align_per_mol = self._segment_mean(_coord_sq, batch_ligand)     # [n_mol]
+
         p_ed = p0_h_ed + 1e-8
         p_self = p0_h + 1e-8
         log_p_ed = torch.log(p_ed)
         log_p_self = torch.log(p_self)
         KL_ed2self = (p_ed * (log_p_ed - log_p_self)).sum(dim=-1)
         KL_self2ed = (p_self * (log_p_self - log_p_ed)).sum(dim=-1)
-        type_align_loss = 0.5 * (KL_ed2self + KL_self2ed).mean()
+        type_align_per_mol = self._segment_mean(0.5 * (KL_ed2self + KL_self2ed), batch_ligand)
     
         # --- 4. Alignment losses: PKT → Student (if pkt_model provided) ---
         if pkt_model is not None:
@@ -1870,13 +1949,24 @@ class BFN4SBDDScoreModel(BFNBase):
             coord_align_pkt_loss = torch.tensor(0.0, device=device)
             type_align_pkt_loss = torch.tensor(0.0, device=device)
     
-        # --- 5. Time-dependent weighting: focus on mid-training (t ≈ 0.5) ---
-        weight_t = torch.sigmoid(10 * (t - 0.5))  # [N, 1] or scalar if t is scalar
-    
-        coord_align_loss = coord_align_loss * weight_t
-        type_align_loss = type_align_loss * weight_t
-        coord_align_pkt_loss = coord_align_pkt_loss * weight_t
-        type_align_pkt_loss = type_align_pkt_loss * weight_t
+        # --- 5. Time-dependent weighting w(t) = sigmoid(10(t - 0.5)), one weight per molecule ---
+        if t.dim() == 0 or t.numel() == 1:
+            weight_per_mol = torch.sigmoid(10 * (t.reshape(1) - 0.5)).expand(coord_align_per_mol.shape[0])
+        else:
+            weight_per_mol = self._segment_mean(
+                torch.sigmoid(10 * (t.squeeze(-1) - 0.5)), batch_ligand
+            )
+        coord_align_loss = (weight_per_mol * coord_align_per_mol).mean()
+        type_align_loss = (weight_per_mol * type_align_per_mol).mean()
+        if pkt_model is not None:
+            _coord_pkt = torch.sum((coord_pred_pkt - coord_pred) ** 2, dim=-1)
+            coord_align_pkt_loss = (weight_per_mol * self._segment_mean(_coord_pkt, batch_ligand)).mean()
+            _kl_pkt = 0.5 * ((p_self * (log_p_self - torch.log(p_pkt + 1e-8))).sum(-1)
+                             + (p_pkt * (torch.log(p_pkt + 1e-8) - log_p_self)).sum(-1))
+            type_align_pkt_loss = (weight_per_mol * self._segment_mean(_kl_pkt, batch_ligand)).mean()
+        else:
+            coord_align_pkt_loss = torch.tensor(0.0, device=device)
+            type_align_pkt_loss = torch.tensor(0.0, device=device)
     
         # --- 6. Cross-view contrastive loss (student <-> electron-density teacher) ---
         # The teacher is ED-only. An earlier experimental branch provided a separate
@@ -1887,17 +1977,21 @@ class BFN4SBDDScoreModel(BFNBase):
         # molecules. This is the term that distinguishes the full model from
         # Pretrain+Constrain, so it is switched by use_contrastive rather than inferred
         # from the presence of a teacher.
-        if use_contrastive and rep_model is not None:
-            z_self = F.normalize(logits_self, p=2, dim=-1)   # [N, K]
-            z_ed = F.normalize(logits_ed, p=2, dim=-1)       # [N, K]
+        if use_contrastive and rep_model is not None and batch_ligand is not None:
+            # Molecule-level cross-view contrastive learning: attention pooling over the
+            # ligand atoms of each molecule, a shared projection head, L2 normalisation and
+            # a symmetric InfoNCE between the student and electron-density-teacher views.
+            z_self = self._pool_molecules(h_self, batch_ligand)
+            z_ed = self._pool_molecules(h_ed, batch_ligand)
+            z_self = F.normalize(self.projection_head(z_self), p=2, dim=-1)
+            z_ed = F.normalize(self.projection_head(z_ed), p=2, dim=-1)
             tau = getattr(self, 'contrast_temp', 0.1)
-            sim = (z_self @ z_ed.t()) / tau                  # [N, N]
+            sim = (z_self @ z_ed.t()) / tau                  # [B, B]
             labels = torch.arange(sim.size(0), device=device)
-            # symmetric: both view orders contribute
             contrastive_loss = 0.5 * (
                 F.cross_entropy(sim, labels) + F.cross_entropy(sim.t(), labels)
             )
-            contrastive_loss = contrastive_loss * weight_t.mean()
+            contrastive_loss = contrastive_loss * weight_per_mol.mean()
         else:
             contrastive_loss = torch.tensor(0.0, device=device)
     

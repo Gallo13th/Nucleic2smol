@@ -16,6 +16,8 @@ from rdkit.Chem import GetPeriodicTable
 import pandas as pd
 from util.ligand_code_util import parse_pdb_file, parse_sdf_file
 from dataloader.atom_num import sample_atom_num, get_space_size
+# Heavy-atom count model keyed by the cavity volume of the conditioning pocket.
+from dataloader.size_model import sample_heavy_atom_count, pocket_cavity_volume, modality_from_pocket_pdb
 def build_vdw_radius_dict():
     """
     使用 RDKit 构建一个元素符号到范德华半径的字典
@@ -569,13 +571,16 @@ class GeomMolOnlyPocket(Dataset):
 
 
 class GeomSeedMolOnlyPocket(Dataset):
-    def __init__(self, pocket, seed, mode='general', pocket_radius=None, extra_range = (0,6), remain_seed = False):
+    def __init__(self, pocket, seed, mode='general', pocket_radius=None, extra_range = (0,6), remain_seed = False,
+                 cavity_table=None):
         self.pocket_path = pocket
         self.seed_path = seed
         self.mode = mode
         self.pocket_radius = pocket_radius
         self.extra_range = extra_range
         self.remain_seed = remain_seed
+        # Table for the heavy-atom count model, chosen from the pocket modality.
+        self.cavity_table = cavity_table or modality_from_pocket_pdb(pocket)
         # ✅ 预处理：只执行一次
         self._preprocess()
 
@@ -633,8 +638,9 @@ class GeomSeedMolOnlyPocket(Dataset):
             if _extra > 0:
                 total_n = origin_n + _extra
         else:
-            # SPEC06: limit cold-start atom count to known_mols heavy-atom range (22-27) + margin
-            total_n = random.randint(20, 28)
+            # Cold start: heavy-atom count from the cavity-volume size model.
+            _volume = pocket_cavity_volume(self._pocket_tensor['pos'].detach().cpu().numpy())
+            total_n = sample_heavy_atom_count(_volume, kind=self.cavity_table)
         # Initialize full tensors
         pos = torch.zeros(total_n, 3)
         element = torch.zeros(total_n, dtype=torch.long)

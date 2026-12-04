@@ -505,7 +505,8 @@ if __name__ == '__main__':
                             batch_ed=batch.ed_ed_code_batch.to('cuda'),
                             ligand_pos=batch.mol_pos.to('cuda') / 2,
                             ligand_v=batch.mol_atom_feature.to('cuda'),
-                            batch_ligand=batch.mol_element_batch.to('cuda')
+                            batch_ligand=batch.mol_element_batch.to('cuda'),
+                            use_contrastive=True
                         )
                         
                         loss = torch.mean(c_loss + d_loss + discretised_loss) + 0.1 * contrastive_loss
@@ -544,7 +545,8 @@ if __name__ == '__main__':
                 batch_ed=batch.ed_ed_code_batch.to('cuda'),
                 ligand_pos=batch.mol_pos.to('cuda') / 2,
                 ligand_v=batch.mol_atom_feature.to('cuda'),
-                batch_ligand=batch.mol_element_batch.to('cuda')
+                batch_ligand=batch.mol_element_batch.to('cuda'),
+                use_contrastive=True
             )
             
             loss = torch.mean(c_loss + d_loss + discretised_loss) + 0.1 * contrastive_loss

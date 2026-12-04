@@ -151,9 +151,11 @@ ION_RESNAMES = {
 # 白名单：只保留氨基酸、核酸和离子
 ALLOWED_RESNAMES = AA_RESNAMES | NUC_RESNAMES | ION_RESNAMES
 
-def extract_pocket(residues, ligand_coords, distance_cutoff=20.0):
+def extract_pocket(residues, ligand_coords, distance_cutoff=12.0):
+    """Residues retained in full when any of their atoms lies within ``distance_cutoff``
+    of any reference-ligand atom (the 12 A atom-level rule stated in Methods)."""
     pocket_residues = []
-    ligand_center = np.mean(ligand_coords, axis=0)  # shape: (3,)
+    ligand_coords = np.asarray(ligand_coords, dtype=np.float64).reshape(-1, 3)
 
     for residue in residues:
         resname = residue.resname.strip().upper()
@@ -163,12 +165,14 @@ def extract_pocket(residues, ligand_coords, distance_cutoff=20.0):
         # 跳过配体及其他非口袋杂原子（只保留氨基酸、核酸、离子）
         if resname not in ALLOWED_RESNAMES:
             continue
-        
-        atom_coords = np.array([atom.coord for atom in residue])  # shape: (n_atoms, 3)
+
+        atom_coords = np.array([atom.coord for atom in residue], dtype=np.float64)  # (n_atoms, 3)
         if len(atom_coords) == 0:
             continue
-        residue_center = np.mean(atom_coords, axis=0)  # shape: (3,)
-        dist = np.linalg.norm(ligand_center - residue_center)  # scalar
+        if ligand_coords.size == 0:
+            continue
+        # minimum atom-to-ligand-atom distance for this residue
+        dist = np.linalg.norm(atom_coords[:, None, :] - ligand_coords[None, :, :], axis=-1).min()
         if dist < distance_cutoff:
             pocket_residues.append(residue)
     return pocket_residues
@@ -541,7 +545,7 @@ def generate(task, output_prefix, seed_used=False, total_target=10000,
    
     pdbid = os.path.basename(protein_file)[:4]
 
-    cutoff = 14
+    cutoff = 12
     basename = os.path.basename(mol_file)[:-4]
    
     output_base_path = f'output/{output_prefix}/{basename}'
